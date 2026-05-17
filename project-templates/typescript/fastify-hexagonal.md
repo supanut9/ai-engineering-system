@@ -93,6 +93,30 @@ docs/
 - `.ai/workflow/workflow-state.md`
 - `.ai/workflow/active-task.md`
 
+## Naming Conventions
+
+Verified against current Fastify + TypeScript community style, 2026.
+
+| Thing | Convention | Example |
+|---|---|---|
+| File | `kebab-case.ts` | `todo-routes.ts`, `todo-service.ts` |
+| Function / handler | `camelCase` verb-first | `createTodo`, `listTodos` |
+| Class | `PascalCase` (only when needed; prefer plain functions + closures) | `class Validator` |
+| Type / interface | `PascalCase`, no `I` prefix | `type CreateTodoBody`, `interface TodoRepository` |
+| Zod schema variable | `PascalCase` + `Schema` suffix | `const CreateTodoSchema = z.object(...)` |
+| Inferred type | `z.infer<typeof XSchema>` | `type CreateTodo = z.infer<typeof CreateTodoSchema>` |
+| Test file | `<thing>.test.ts` next to the source | `todo-service.test.ts` |
+| Route URL | `kebab-case` | `/v1/todo-lists` |
+| Plugin function | `register<Thing>` | `registerTodoRoutes(app)` |
+
+## Function and Handler Patterns
+
+- **One Zod schema per route** drives both validation and response serialisation. Inline schemas in the route definition; export when reused.
+- **Handlers stay thin:** unwrap the validated body via `req.body`, call a use-case function from `src/core/`, return the response. No business logic in handlers.
+- **Errors via Fastify's `setErrorHandler`** at the app level. Domain errors carry a `code` field mapped to `{"error": {"code": "...", "message": "..."}}`.
+- **Plugins encapsulate route groups** via `fastify-plugin`. One plugin per resource (`/todos`, `/users`).
+- **Testing:** every test calls `buildServer()` then `app.inject({...})`. In-process, no network, sub-50-ms test runs.
+
 ## Notes and Constraints
 
 - Use Fastify only as an inbound adapter; never import Fastify types into core.

@@ -113,6 +113,34 @@ docs/
 - `.ai/workflow/workflow-state.md`
 - `.ai/workflow/active-task.md`
 
+## Naming Conventions
+
+Per [PEP 8](https://peps.python.org/pep-0008/) and 2026 Python community style.
+
+| Thing | Convention | Example |
+|---|---|---|
+| Module (file) | `snake_case.py` | `todo_service.py`, `user_routes.py` |
+| Package (directory) | `snake_case` | `src/my_service/services/` |
+| Class | `PascalCase` | `class TodoService`, `class CreateTodoRequest` |
+| Function / method | `snake_case` | `def create_todo()`, `async def list_todos()` |
+| Variable / parameter | `snake_case` | `user_id`, `page_size` |
+| Constants | `SCREAMING_SNAKE_CASE` at module scope | `MAX_RETRIES = 3` |
+| Private | leading underscore | `_internal_helper()`, `_cache` |
+| Type alias | `PascalCase` | `TodoId: TypeAlias = str` |
+| Pydantic model | `PascalCase`, suffix by role | `CreateTodoRequest`, `TodoResponse`, `TodoInDB` |
+| Test file | `test_<thing>.py` | `test_todo_service.py` (pytest discovery) |
+| Test function | `test_<verb_phrase>` | `def test_creates_todo_with_tags():` |
+| FastAPI route URL | `kebab-case` plurals | `/v1/todo-lists`, `/v1/users` |
+
+## Function and Type Patterns
+
+- **Type hints are mandatory** in `src/` (enforced by `mypy --strict` in the bootstrapped tooling). Use `from __future__ import annotations` only when you need forward references; modern Python evaluates annotations lazily by default.
+- **Pydantic `BaseModel` for any boundary value** — request/response shapes, DB row models, settings. Never use plain `dict[str, Any]` at API edges.
+- **`async def` for route handlers** even if the body is sync — keeps the event loop happy when one handler in the file becomes async later.
+- **Dependencies via `Depends(...)`**. Don't read `os.environ` inside routes; read it once in `config.py` via `BaseSettings`.
+- **Error handling via `HTTPException`** at the route layer; raise domain exceptions from services and let a `@app.exception_handler` map them to HTTP status codes.
+- **Tests use `pytest` + `httpx.AsyncClient`** against the app via `TestClient`. Fixtures in `conftest.py`. No real DB in unit tests.
+
 ## Notes and Constraints
 
 - no authentication in the skeleton — add via `deps/auth.py` and `authlib`
