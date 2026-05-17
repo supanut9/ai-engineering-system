@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Use when reviewing a pull request — your own or someone else's — to apply consistent review focus and produce actionable feedback.
+description: Use when reviewing a pull request — your own or someone else's — to apply consistent review focus and produce actionable feedback. Trigger on "review this PR", "PR review", "code review", "look at this pull request", "audit these changes", "give me feedback on this branch".
 ---
 
 # pr review

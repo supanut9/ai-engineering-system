@@ -1,6 +1,6 @@
 ---
 name: changelog-update
-description: Use when shipping a user-visible change to update CHANGELOG.md under the [Unreleased] section following Keep-a-Changelog format.
+description: Use when shipping a user-visible change to update CHANGELOG.md under the [Unreleased] section following Keep-a-Changelog format. Trigger on "update the changelog", "add an entry to CHANGELOG", "what changed in this release", "bump the changelog".
 ---
 
 # changelog update

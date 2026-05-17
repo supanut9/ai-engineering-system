@@ -1,6 +1,6 @@
 ---
 name: requirements-prd
-description: Use when turning a project brief into product requirements, user stories, and acceptance criteria for implementation planning.
+description: Use when turning a project brief into product requirements, user stories, and acceptance criteria for implementation planning. Trigger on "write a PRD", "list user stories", "define acceptance criteria", "what should this product do", "list the features", "what is in scope".
 ---
 
 # requirements prd

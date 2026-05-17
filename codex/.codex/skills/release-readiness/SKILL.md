@@ -1,6 +1,6 @@
 ---
 name: release-readiness
-description: Use when preparing a feature or project for deployment, including go-live checks, rollback planning, and operational risk review.
+description: Use when preparing a feature or project for deployment, including go-live checks, rollback planning, and operational risk review. Trigger on "ready to ship", "release checklist", "go-live plan", "rollback plan", "deployment plan", "what could go wrong on release".
 ---
 
 # release readiness

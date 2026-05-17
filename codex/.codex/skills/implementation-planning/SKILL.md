@@ -1,6 +1,6 @@
 ---
 name: implementation-planning
-description: Use when breaking approved requirements and architecture into milestones, tasks, dependencies, and verifiable implementation slices.
+description: Use when breaking approved requirements and architecture into milestones, tasks, dependencies, and verifiable implementation slices. Trigger on "break this into tasks", "plan the implementation", "what are the milestones", "task breakdown", "where do we start", "sequence the work".
 ---
 
 # implementation planning

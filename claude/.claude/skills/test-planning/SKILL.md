@@ -1,6 +1,6 @@
 ---
 name: test-planning
-description: Use when defining unit, integration, end-to-end, and manual verification plans for a feature or release.
+description: Use when defining unit, integration, end-to-end, and manual verification plans for a feature or release. Trigger on "write the test plan", "what tests do we need", "manual test checklist", "regression checklist", "how do we verify this".
 ---
 
 # test planning

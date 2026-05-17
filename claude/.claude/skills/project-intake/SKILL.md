@@ -1,6 +1,6 @@
 ---
 name: project-intake
-description: Use when starting a new product or initiative and you need to clarify goals, users, constraints, risks, and the initial project brief before deeper planning.
+description: Use when starting a new product or initiative and you need to clarify goals, users, constraints, risks, and the initial project brief before deeper planning. Trigger on "I want to build...", "we need a system that...", "start a new project for...", "kick off a project", "scope a new initiative", or any vague problem statement before requirements exist.
 ---
 
 # project intake

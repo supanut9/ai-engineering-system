@@ -1,6 +1,6 @@
 ---
 name: dependency-review
-description: Use when triaging incoming dependency-bump pull requests (Dependabot, Renovate, manual) — decide which to merge, hold, or close, and how to verify safely.
+description: Use when triaging incoming dependency-bump pull requests (Dependabot, Renovate, manual) — decide which to merge, hold, or close, and how to verify safely. Trigger on "review this dependency bump", "is this Dependabot PR safe", "audit this package update", "should we merge this Renovate PR".
 ---
 
 # Dependency review

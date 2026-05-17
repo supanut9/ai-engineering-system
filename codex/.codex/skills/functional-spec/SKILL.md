@@ -1,6 +1,6 @@
 ---
 name: functional-spec
-description: Use when converting requirements into implementable feature behavior, screens, states, validation rules, and API-facing contracts.
+description: Use when converting requirements into implementable feature behavior, screens, states, validation rules, and API-facing contracts. Trigger on "write the spec", "define the API contract", "describe the screens", "describe the flows", "what is the data model", "spec out this feature".
 ---
 
 # functional spec

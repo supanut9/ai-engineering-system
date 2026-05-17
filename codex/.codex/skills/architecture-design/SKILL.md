@@ -1,6 +1,6 @@
 ---
 name: architecture-design
-description: Use when designing system architecture, service boundaries, data flow, technical tradeoffs, and architecture decision records.
+description: Use when designing system architecture, service boundaries, data flow, technical tradeoffs, and architecture decision records. Trigger on "design the architecture", "what is the system design", "draw the boundaries", "data flow", "tech stack choices", "should this be one service or many".
 ---
 
 # architecture design
