@@ -87,6 +87,39 @@ docs/
 - `.ai/workflow/workflow-state.md`
 - `.ai/workflow/active-task.md`
 
+## Naming Conventions
+
+Verified against the 2026 React Native + Expo community style; same as the Next.js template since the React/TS layer is identical.
+
+| Thing | Convention | Example |
+|---|---|---|
+| Component file | `kebab-case.tsx` | `todo-list.tsx`, `add-todo-form.tsx` |
+| Component identifier inside | `PascalCase` | `export function TodoList() {}` |
+| Hook file | `use-<thing>.ts` | `use-todos.ts` |
+| Hook identifier inside | `useThing` (camelCase, must start with `use`) | `export function useTodos()` |
+| Utility / service file | `kebab-case.ts` | `format-date.ts`, `api-client.ts` |
+| Function inside | `camelCase` | `formatDate()` |
+| Types / interfaces file | `kebab-case.ts` | `todo-types.ts` |
+| Type identifier inside | `PascalCase` | `interface Todo` |
+| Variables / props / state | `camelCase` | `firstName`, `isLoading` |
+| Constants | `SCREAMING_SNAKE_CASE` | `MAX_TODOS` |
+| Event handler (internal) | `camelCase` prefixed `handle…` | `handlePress`, `handleSubmit` |
+| Event handler props | `camelCase` prefixed `on…` | `onPress`, `onChange` |
+| Expo Router route file | `kebab-case` (or `[param]` segment) | `app/todos/[id].tsx`, `app/(tabs)/profile.tsx` |
+| Test file | `<thing>.test.ts` or `__tests__/<thing>.test.tsx` | `todo-list.test.tsx` |
+
+## Component and Export Patterns
+
+- **Named exports by default.** Reserve `export default` for files Expo Router requires it (route screens, layouts) and for lazy-loaded components.
+- **Avoid `React.FC`** — type props inline as a `type` or `interface` and destructure on the function signature.
+- **Use `Pressable`, not `TouchableOpacity`** (Pressable is the React Native team's recommended interactive primitive since RN 0.72).
+- **Compose styles via `StyleSheet.create({...})` at the bottom of the file**; co-locate styles with their component.
+- **`useState` for component-local state, `useReducer` once it has 3+ related fields**, lift to a hook or store only when shared.
+
+## React 19 Hooks Worth Knowing
+
+Same as the Next.js template — RN 0.85 ships with React 19.2 so all four new hooks (`use()`, `useActionState()`, `useFormStatus()`, `useOptimistic()`) are available.
+
 ## Notes and Constraints
 
 **app.json / app.config.ts** — holds name, slug, version, icons, and platform
