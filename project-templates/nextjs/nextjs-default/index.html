@@ -654,6 +654,8 @@
       
         
       
+        
+      
     
     
     
@@ -826,6 +828,34 @@
     
   
     Task lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../workflow/ai-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI discovery
   
 
     
@@ -2042,6 +2072,39 @@
     <span class="md-ellipsis">
       
         Required Workflow Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-and-export-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Component and Export Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#react-19-hooks-worth-knowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        React 19 Hooks Worth Knowing
       
     </span>
   </a>
@@ -3267,6 +3330,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-and-export-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Component and Export Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#react-19-hooks-worth-knowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        React 19 Hooks Worth Knowing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3360,12 +3456,112 @@
 <li><code>.ai/workflow/workflow-state.md</code></li>
 <li><code>.ai/workflow/active-task.md</code></li>
 </ul>
+<h2 id="naming-conventions">Naming Conventions<a class="headerlink" href="#naming-conventions" title="Permanent link">&para;</a></h2>
+<p>Verified against 2026 community consensus (Next.js docs, ESLint 10 migration guide, React 19 patterns).</p>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Convention</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Component file</td>
+<td><code>kebab-case.tsx</code></td>
+<td><code>user-profile.tsx</code></td>
+</tr>
+<tr>
+<td>Component identifier inside</td>
+<td><code>PascalCase</code></td>
+<td><code>export function UserProfile() {}</code></td>
+</tr>
+<tr>
+<td>Hook file</td>
+<td><code>kebab-case</code> starting with <code>use-</code></td>
+<td><code>use-current-user.ts</code></td>
+</tr>
+<tr>
+<td>Hook identifier inside</td>
+<td><code>camelCase</code> starting with <code>use</code></td>
+<td><code>export function useCurrentUser()</code></td>
+</tr>
+<tr>
+<td>Utility / service file</td>
+<td><code>kebab-case.ts</code></td>
+<td><code>format-date.ts</code></td>
+</tr>
+<tr>
+<td>Function inside</td>
+<td><code>camelCase</code></td>
+<td><code>formatDate()</code></td>
+</tr>
+<tr>
+<td>Types/interfaces file</td>
+<td><code>kebab-case.ts</code></td>
+<td><code>user-types.ts</code></td>
+</tr>
+<tr>
+<td>Type identifier inside</td>
+<td><code>PascalCase</code></td>
+<td><code>interface User {}</code></td>
+</tr>
+<tr>
+<td>Variables, props, state</td>
+<td><code>camelCase</code></td>
+<td><code>firstName</code>, <code>isLoading</code></td>
+</tr>
+<tr>
+<td>Constants</td>
+<td><code>SCREAMING_SNAKE_CASE</code></td>
+<td><code>MAX_RETRIES</code></td>
+</tr>
+<tr>
+<td>Event handlers (internal)</td>
+<td><code>camelCase</code> prefixed <code>handle…</code></td>
+<td><code>handleSubmit</code></td>
+</tr>
+<tr>
+<td>Event handler props</td>
+<td><code>camelCase</code> prefixed <code>on…</code></td>
+<td><code>onChange</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why kebab-case for files:</strong> avoids case-sensitivity collisions between
+macOS / Windows (case-insensitive) and Linux / CI (case-sensitive). The
+Next.js route conventions (<code>page.tsx</code>, <code>layout.tsx</code>, <code>route.ts</code>) already
+follow this style; matching it for everything else keeps the tree uniform.</p>
+<h2 id="component-and-export-patterns">Component and Export Patterns<a class="headerlink" href="#component-and-export-patterns" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Named exports by default.</strong> Reserve <code>export default</code> for Next.js route
+  components that require it (<code>page.tsx</code>, <code>layout.tsx</code>, <code>error.tsx</code>,
+  <code>not-found.tsx</code>, <code>loading.tsx</code>, <code>route.ts</code>) and for <code>lazy()</code> code splits.</li>
+<li><strong>Server Components are the default.</strong> Add <code>"use client"</code> only when the
+  component uses hooks, browser APIs, or interactive event handlers.</li>
+<li><strong>Import direction:</strong> server components may import client components,
+  never the reverse. Cross the boundary by passing children/props.</li>
+<li><strong>Avoid <code>React.FC</code></strong> — type props inline as a <code>type</code> or <code>interface</code> and
+  destructure on the function signature.</li>
+</ul>
+<h2 id="react-19-hooks-worth-knowing">React 19 Hooks Worth Knowing<a class="headerlink" href="#react-19-hooks-worth-knowing" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>use()</code> — read promises or context. Replaces most <code>useEffect</code> + <code>useState</code>
+  fetch-on-mount patterns.</li>
+<li><code>useActionState()</code> — form submission state machine.</li>
+<li><code>useFormStatus()</code> — pending / error state inside a <code>&lt;form&gt;</code> action.</li>
+<li><code>useOptimistic()</code> — optimistic updates while a server action resolves.</li>
+</ul>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>keep business logic out of page components where possible</li>
 <li>keep server and client responsibilities explicit</li>
 <li>use this as the default Next.js blueprint until a stronger frontend
   architecture pattern is needed</li>
+<li>the system's <code>tooling/nextjs/eslint.config.mjs</code> is the canonical ESLint
+  flat config — projects bootstrapped via <code>init-project.sh</code> get it
+  automatically</li>
 </ul>
 
 

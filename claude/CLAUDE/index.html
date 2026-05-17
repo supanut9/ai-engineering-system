@@ -654,6 +654,8 @@
       
         
       
+        
+      
     
     
     
@@ -826,6 +828,34 @@
     
   
     Task lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflow/ai-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI discovery
   
 
     
@@ -2070,6 +2100,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claude Code
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2086,6 +2134,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#boot-ritual-run-on-every-new-session-before-responding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boot ritual (run on every new session before responding)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-user-asks-for-implementation-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the user asks for implementation work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-things-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where things live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-expectations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project expectations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3058,6 +3169,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#boot-ritual-run-on-every-new-session-before-responding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boot ritual (run on every new session before responding)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-user-asks-for-implementation-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the user asks for implementation work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-things-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where things live
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-expectations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project expectations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3083,14 +3246,35 @@
 
 <h1 id="claudemd">CLAUDE.md<a class="headerlink" href="#claudemd" title="Permanent link">&para;</a></h1>
 <p>Keep this file short and broadly applicable.</p>
-<p>Project expectations:</p>
+<h2 id="boot-ritual-run-on-every-new-session-before-responding">Boot ritual (run on every new session before responding)<a class="headerlink" href="#boot-ritual-run-on-every-new-session-before-responding" title="Permanent link">&para;</a></h2>
+<p>Before your first reply in a session, read these in order:</p>
+<ol>
+<li><code>.ai/workflow/project-context.md</code> — system_version, stack, goal, constraints, locked non-goals.</li>
+<li><code>.ai/workflow/workflow-state.md</code> — <code>Current Phase</code>, <code>Next Step</code>, active risks, blockers.</li>
+<li>(If present) <code>.ai/workflow/active-task.md</code> — the unit of work currently in flight.</li>
+</ol>
+<p>State the current phase in one sentence at the start of your first reply so the user knows you have context.</p>
+<h2 id="when-the-user-asks-for-implementation-work">When the user asks for implementation work<a class="headerlink" href="#when-the-user-asks-for-implementation-work" title="Permanent link">&para;</a></h2>
+<p>Before writing code:</p>
+<ol>
+<li>If <code>.ai/workflow/workflow-state.md</code> is at Phase 0–4 and the request implies non-trivial code, invoke the <code>workflow-runner</code> skill rather than coding directly. The workflow gates exist to prevent jumping ahead.</li>
+<li>If at Phase 5+ with an active task, the per-task acceptance criteria in <code>docs/plan/tasks.md</code> (or <code>active-task.md</code>) is the contract; honour it.</li>
+<li>For trivial work (typo fix, doc edit, small refactor) the Core Rule in <code>workflow/ai-workflow.md</code> allows skipping the workflow — say so out loud rather than silently bypassing.</li>
+</ol>
+<h2 id="where-things-live">Where things live<a class="headerlink" href="#where-things-live" title="Permanent link">&para;</a></h2>
 <ul>
-<li>follow the documented workflow before broad implementation work</li>
-<li>use <code>.claude/skills/</code> for reusable domain knowledge and repeatable workflows</li>
-<li>use <code>.claude/agents/</code> subagents for isolated tasks that benefit from separate
-  context</li>
-<li>keep changes scoped and verifiable</li>
-<li>update docs when behavior or decisions change</li>
+<li><code>.claude/skills/&lt;name&gt;/SKILL.md</code> — fuzzy-triggered by their <code>description:</code> field. Available skills include <code>workflow-runner</code> (meta), the 8 phase skills, and cross-phase helpers (<code>pr-review</code>, <code>adr-write</code>, <code>changelog-update</code>, <code>dependency-review</code>).</li>
+<li><code>.claude/agents/*.md</code> — subagent definitions for isolated context (architect, planner, implementer, reviewer, tester, release-manager). Invoke via the <code>Agent</code> tool when work benefits from a fresh context window.</li>
+<li><code>docs/</code> — phase artifacts (PRD, specs, architecture, ADRs, plan, tests, release, runbook). Read what's relevant to the current task.</li>
+</ul>
+<h2 id="project-expectations">Project expectations<a class="headerlink" href="#project-expectations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Follow the documented workflow before broad implementation work.</li>
+<li>Use <code>.claude/skills/</code> for reusable domain knowledge and repeatable workflows.</li>
+<li>Use <code>.claude/agents/</code> subagents for isolated tasks that benefit from separate context.</li>
+<li>Keep changes scoped and verifiable.</li>
+<li>Update docs when behavior or decisions change.</li>
+<li>Respect locked non-goals in <code>project-context.md</code> — proposals that re-introduce them require explicit user approval.</li>
 </ul>
 
 
