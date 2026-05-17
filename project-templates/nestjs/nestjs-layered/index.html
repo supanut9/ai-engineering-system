@@ -899,6 +899,8 @@
       
         
       
+        
+      
     
     
     
@@ -1127,6 +1129,34 @@
     
   
     Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/naming-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming Conventions
   
 
     
@@ -3465,63 +3495,7 @@
 <li><code>.ai/workflow/active-task.md</code></li>
 </ul>
 <h2 id="naming-conventions">Naming Conventions<a class="headerlink" href="#naming-conventions" title="Permanent link">&para;</a></h2>
-<p>Per the <a href="https://docs.nestjs.com/">NestJS official style</a>, verified 2026.</p>
-<table>
-<thead>
-<tr>
-<th>Thing</th>
-<th>Convention</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>File</td>
-<td><code>kebab-case.&lt;role&gt;.ts</code> (suffix is part of the name)</td>
-<td><code>users.controller.ts</code>, <code>users.service.ts</code>, <code>users.module.ts</code>, <code>create-user.dto.ts</code></td>
-</tr>
-<tr>
-<td>Class</td>
-<td><code>PascalCase</code> + role suffix</td>
-<td><code>UsersController</code>, <code>UsersService</code>, <code>UsersModule</code>, <code>CreateUserDto</code></td>
-</tr>
-<tr>
-<td>Method</td>
-<td><code>camelCase</code> verb-first</td>
-<td><code>findAll()</code>, <code>createUser()</code>, <code>softDelete()</code></td>
-</tr>
-<tr>
-<td>Variable / param / private field</td>
-<td><code>camelCase</code></td>
-<td><code>userId</code>, <code>private readonly repo</code></td>
-</tr>
-<tr>
-<td>Constants</td>
-<td><code>SCREAMING_SNAKE_CASE</code> at module scope; <code>PascalCase</code> only for enums</td>
-<td><code>const DEFAULT_PAGE_SIZE = 20</code></td>
-</tr>
-<tr>
-<td>Interfaces / types</td>
-<td><code>PascalCase</code>, no <code>I</code> prefix</td>
-<td><code>interface Repository</code> (not <code>IRepository</code>)</td>
-</tr>
-<tr>
-<td>DTO classes</td>
-<td><code>&lt;Verb&gt;&lt;Noun&gt;Dto</code></td>
-<td><code>CreateUserDto</code>, <code>UpdateUserDto</code></td>
-</tr>
-<tr>
-<td>Test file</td>
-<td><code>&lt;thing&gt;.spec.ts</code> next to the source</td>
-<td><code>users.service.spec.ts</code></td>
-</tr>
-<tr>
-<td>Entity</td>
-<td><code>&lt;Noun&gt;.entity.ts</code>, class <code>&lt;Noun&gt;</code></td>
-<td><code>user.entity.ts</code>, class <code>User</code></td>
-</tr>
-</tbody>
-</table>
+<p>See <code>.ai/conventions/naming-conventions.md</code> § "TypeScript + React" for the full table. See the "NestJS" subsection for the <code>&lt;name&gt;.controller.ts</code> / <code>UsersController</code> role-suffix pattern.</p>
 <h2 id="module-and-di-patterns">Module and DI Patterns<a class="headerlink" href="#module-and-di-patterns" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Feature-based layout:</strong> one module per feature; controllers, services, DTOs, entities, and tests in the same folder. Avoid splitting by technical layer.</li>

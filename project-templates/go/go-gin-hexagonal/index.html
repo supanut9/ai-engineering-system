@@ -899,6 +899,8 @@
       
         
       
+        
+      
     
     
     
@@ -1127,6 +1129,34 @@
     
   
     Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/naming-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming Conventions
   
 
     
@@ -3452,63 +3482,7 @@
 <li><code>.ai/workflow/active-task.md</code></li>
 </ul>
 <h2 id="naming-conventions">Naming Conventions<a class="headerlink" href="#naming-conventions" title="Permanent link">&para;</a></h2>
-<p>Per <a href="https://go.dev/doc/effective_go">Effective Go</a> and the Go community style, verified 2026.</p>
-<table>
-<thead>
-<tr>
-<th>Thing</th>
-<th>Convention</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Source file</td>
-<td><code>lowercase.go</code> or <code>snake_case_test.go</code> for tests</td>
-<td><code>handler.go</code>, <code>handler_test.go</code></td>
-</tr>
-<tr>
-<td>Package</td>
-<td><code>lowercase</code>, single word, no underscores</td>
-<td><code>package todo</code>, <code>package httpapi</code></td>
-</tr>
-<tr>
-<td>Exported identifier</td>
-<td><code>MixedCaps</code> (PascalCase)</td>
-<td><code>func NewService</code>, <code>type Repository</code></td>
-</tr>
-<tr>
-<td>Unexported identifier</td>
-<td><code>mixedCaps</code> (camelCase)</td>
-<td><code>func parseInput</code>, <code>var defaultPort</code></td>
-</tr>
-<tr>
-<td>Constants</td>
-<td><code>MixedCaps</code> or <code>mixedCaps</code> (not SCREAMING)</td>
-<td><code>const MaxRetries = 3</code></td>
-</tr>
-<tr>
-<td>Acronyms</td>
-<td>preserve case throughout</td>
-<td><code>HTTPServer</code>, <code>userID</code>, <code>parseURL</code></td>
-</tr>
-<tr>
-<td>Interface name</td>
-<td>one-method interfaces named <code>&lt;Verb&gt;er</code></td>
-<td><code>Reader</code>, <code>Closer</code>, <code>TodoSaver</code></td>
-</tr>
-<tr>
-<td>Method receiver</td>
-<td>short, 1–2 letters, type-based</td>
-<td><code>func (s *Service) Get(...)</code></td>
-</tr>
-<tr>
-<td>Error identifier</td>
-<td>prefix <code>Err</code> for sentinels, <code>&lt;Op&gt;Error</code> for types</td>
-<td><code>ErrNotFound</code>, <code>type ValidationError</code></td>
-</tr>
-</tbody>
-</table>
+<p>See <code>.ai/conventions/naming-conventions.md</code> § "Go" for the full table.</p>
 <h2 id="function-and-error-patterns">Function and Error Patterns<a class="headerlink" href="#function-and-error-patterns" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Return errors, do not panic</strong> in library code. <code>panic</code> is reserved for

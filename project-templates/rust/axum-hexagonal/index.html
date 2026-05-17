@@ -899,6 +899,8 @@
       
         
       
+        
+      
     
     
     
@@ -1127,6 +1129,34 @@
     
   
     Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/naming-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naming Conventions
   
 
     
@@ -3488,83 +3518,7 @@ before publishing.</p>
 <li><code>.ai/workflow/active-task.md</code></li>
 </ul>
 <h2 id="naming-conventions">Naming Conventions<a class="headerlink" href="#naming-conventions" title="Permanent link">&para;</a></h2>
-<p>Per the <a href="https://rust-lang.github.io/api-guidelines/naming.html">Rust API Guidelines</a> and the <a href="https://doc.rust-lang.org/nightly/style-guide/">Rust style guide</a>, verified 2026.</p>
-<table>
-<thead>
-<tr>
-<th>Thing</th>
-<th>Convention</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Source file / module</td>
-<td><code>snake_case.rs</code></td>
-<td><code>todo_service.rs</code>, <code>health.rs</code></td>
-</tr>
-<tr>
-<td>Crate / package</td>
-<td><code>kebab-case</code> (Cargo) → <code>snake_case</code> inside (auto-converted)</td>
-<td><code>Cargo.toml: name = "my-service"</code> → <code>extern crate my_service</code></td>
-</tr>
-<tr>
-<td>Module path</td>
-<td><code>snake_case::snake_case</code></td>
-<td><code>mod adapters::inbound::http</code></td>
-</tr>
-<tr>
-<td>Type / struct / enum / trait</td>
-<td><code>UpperCamelCase</code></td>
-<td><code>struct TodoService</code>, <code>enum AppError</code>, <code>trait Repository</code></td>
-</tr>
-<tr>
-<td>Function / method</td>
-<td><code>snake_case</code></td>
-<td><code>fn create_todo()</code>, <code>async fn find_by_id()</code></td>
-</tr>
-<tr>
-<td>Variable / parameter</td>
-<td><code>snake_case</code></td>
-<td><code>let user_id = ...</code></td>
-</tr>
-<tr>
-<td>Constants and statics</td>
-<td><code>SCREAMING_SNAKE_CASE</code></td>
-<td><code>const MAX_RETRIES: u32 = 3;</code></td>
-</tr>
-<tr>
-<td>Enum variant</td>
-<td><code>UpperCamelCase</code></td>
-<td><code>enum Error { NotFound, Invalid { reason: String } }</code></td>
-</tr>
-<tr>
-<td>Lifetime parameter</td>
-<td>short lowercase prefixed <code>'</code></td>
-<td><code>'a</code>, <code>'de</code>, <code>'static</code></td>
-</tr>
-<tr>
-<td>Generic type parameter</td>
-<td>single <code>UpperCamelCase</code> letter, <code>T</code> by default</td>
-<td><code>fn map&lt;T, U&gt;(...)</code></td>
-</tr>
-<tr>
-<td>Macro</td>
-<td><code>snake_case!</code></td>
-<td><code>assert_eq!</code>, <code>tracing::info!</code></td>
-</tr>
-<tr>
-<td>Trait conversion</td>
-<td><code>as_/to_/into_</code> per ownership</td>
-<td><code>as_str</code>, <code>to_string</code>, <code>into_inner</code></td>
-</tr>
-<tr>
-<td>Constructor</td>
-<td><code>new</code>, or <code>with_&lt;field&gt;</code> for variants</td>
-<td><code>Server::new()</code>, <code>Server::with_port(8080)</code></td>
-</tr>
-</tbody>
-</table>
+<p>See <code>.ai/conventions/naming-conventions.md</code> § "Rust" for the full table.</p>
 <h2 id="function-and-error-patterns">Function and Error Patterns<a class="headerlink" href="#function-and-error-patterns" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Errors are types, not panics.</strong> Library code returns <code>Result&lt;T, E&gt;</code> everywhere. Use <code>thiserror</code> for domain error enums; <code>anyhow::Error</code> only at adapter boundaries or in <code>main</code>.</li>
