@@ -113,11 +113,24 @@ fi
 #
 # If SYSTEM_ROOT/VERSION is not found at all, we skip version-drift checks.
 # ============================================================
+# Prefer the release-please manifest (updated on every release); fall back
+# to VERSION when the manifest is absent (tarball installs may strip dotfiles).
+MANIFEST_FILE="${SYSTEM_ROOT}/.release-please-manifest.json"
 SYSTEM_VERSION_FILE="${SYSTEM_ROOT}/VERSION"
 SYSTEM_VERSION="unknown"
 
-if [[ -f "${SYSTEM_VERSION_FILE}" ]]; then
+if [[ -f "${MANIFEST_FILE}" ]]; then
+  SYSTEM_VERSION="$(grep -E '^\s*"\.":' "${MANIFEST_FILE}" \
+    | sed -E 's/.*"([0-9]+\.[0-9]+\.[0-9]+)".*/\1/' | head -1)"
+fi
+
+if [[ "${SYSTEM_VERSION}" == "unknown" || -z "${SYSTEM_VERSION}" ]] \
+   && [[ -f "${SYSTEM_VERSION_FILE}" ]]; then
   SYSTEM_VERSION="$(tr -d '[:space:]' < "${SYSTEM_VERSION_FILE}")"
+fi
+
+if [[ -z "${SYSTEM_VERSION}" ]]; then
+  SYSTEM_VERSION="unknown"
 fi
 
 # ============================================================
