@@ -1,6 +1,6 @@
 ---
 name: adr-write
-description: Use when capturing an architecture or significant technical decision as an Architecture Decision Record (ADR).
+description: Use when capturing an architecture or significant technical decision as an Architecture Decision Record (ADR). Trigger on "record this decision", "write an ADR", "log a tech decision", "capture the rationale", "we should document this choice".
 ---
 
 # adr write
