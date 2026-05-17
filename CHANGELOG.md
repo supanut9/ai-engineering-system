@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Releases are managed automatically by [release-please](https://github.com/googleapis/release-please-action). Commits on `main` that follow Conventional Commits drive the next version bump and the entries below; see the contributing guide for the format.
 
+## [0.7.0](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.6.0...ai-engineering-system-v0.7.0) (2026-05-17)
+
+
+### Features
+
+* **init:** add --package-manager bun for Node-family stacks ([#29](https://github.com/supanut9/ai-engineering-system/issues/29)) ([0b1061b](https://github.com/supanut9/ai-engineering-system/commit/0b1061bcaa37b2f97f925ecc66981f2dd244864b))
+* **npm:** pin wrapper to latest system tag via git ls-remote ([#31](https://github.com/supanut9/ai-engineering-system/issues/31)) ([a7e31c5](https://github.com/supanut9/ai-engineering-system/commit/a7e31c5810bf2939ffeda8f9a702e523b3e330b3))
+
 ## [0.6.0](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.5.0...ai-engineering-system-v0.6.0) (2026-05-16)
 
 
