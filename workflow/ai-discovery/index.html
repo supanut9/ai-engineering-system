@@ -3325,7 +3325,9 @@ phase artifacts), not in <code>CLAUDE.md</code>.</p>
 <h2 id="layer-2-read-when-relevant">Layer 2 — Read when relevant<a class="headerlink" href="#layer-2-read-when-relevant" title="Permanent link">&para;</a></h2>
 <p>Files in this layer are read only when the agent is instructed to
 look. The instructions come from <code>CLAUDE.md</code> (Layer 1) or from a
-skill that fires.</p>
+skill that fires. All of these files are <strong>bundled into the
+bootstrapped project at init time</strong>, so the agent never needs access
+to the system repo to read them.</p>
 <table>
 <thead>
 <tr>
@@ -3341,6 +3343,26 @@ skill that fires.</p>
 <tr>
 <td><code>.ai/workflow/workflow-state.md</code></td>
 <td>Same — used to know the current phase + next step</td>
+</tr>
+<tr>
+<td><code>.ai/conventions/stack.md</code></td>
+<td>On every session — the chosen project-template blueprint (naming conventions, folder layout, function/pattern rules)</td>
+</tr>
+<tr>
+<td><code>.ai/conventions/workflow/ai-workflow.md</code></td>
+<td>When a skill or phase question references the 9-phase model</td>
+</tr>
+<tr>
+<td><code>.ai/conventions/workflow/phase-gates.md</code></td>
+<td>When checking whether a phase can advance</td>
+</tr>
+<tr>
+<td><code>.ai/conventions/workflow/subagent-contract.md</code></td>
+<td>When splitting work into parallel lanes</td>
+</tr>
+<tr>
+<td><code>.ai/conventions/workflow/task-lifecycle.md</code></td>
+<td>During Phase 5 task execution</td>
 </tr>
 <tr>
 <td><code>.ai/workflow/active-task.md</code></td>
