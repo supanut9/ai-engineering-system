@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Todo } from "@/types/todo";
-import { TodoItem } from "./TodoItem";
-import { AddTodoForm } from "./AddTodoForm";
+import { TodoItem } from "./todo-item";
+import { AddTodoForm } from "./add-todo-form";
 
 interface TodoListProps {
   initialTodos: Todo[];

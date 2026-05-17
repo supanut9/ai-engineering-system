@@ -82,6 +82,7 @@ nav:
     - Phase gates: workflow/phase-gates.md
     - Subagent contract: workflow/subagent-contract.md
     - Task lifecycle: workflow/task-lifecycle.md
+    - AI discovery: workflow/ai-discovery.md
   - Standards:
     - API: standards/api-standards.md
     - Coding: standards/coding-standards.md
