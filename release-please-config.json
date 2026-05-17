@@ -7,7 +7,8 @@
       "release-type": "simple",
       "changelog-path": "CHANGELOG.md",
       "draft": false,
-      "prerelease": false
+      "prerelease": false,
+      "extra-files": ["VERSION"]
     }
   },
   "bootstrap-sha": "f77feb9cd5f6d5e94acf42551ac18611b34cd897"
