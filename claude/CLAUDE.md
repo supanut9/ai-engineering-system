@@ -21,7 +21,7 @@ Before writing code:
 
 1. If `.ai/workflow/workflow-state.md` is at Phase 0–4 and the request implies non-trivial code, invoke the `workflow-runner` skill rather than coding directly. The workflow gates exist to prevent jumping ahead.
 2. If at Phase 5+ with an active task, the per-task acceptance criteria in `docs/plan/tasks.md` (or `active-task.md`) is the contract; honour it.
-3. For trivial work (typo fix, doc edit, small refactor) the Core Rule in `workflow/ai-workflow.md` allows skipping the workflow — say so out loud rather than silently bypassing.
+3. For trivial work (typo fix, doc edit, small refactor) the Core Rule in `.ai/conventions/workflow/ai-workflow.md` allows skipping the workflow — say so out loud rather than silently bypassing.
 
 ## Where things live
 
