@@ -37,6 +37,7 @@ The `--` separator is required by `npm create` — every flag after it is forwar
 | Variable | Purpose |
 |----------|---------|
 | `AI_ENG_SYSTEM_HOME` | Path to a local ai-engineering-system checkout. When set, the wrapper uses it instead of cloning. Useful for system contributors. |
+| `AI_ENG_SYSTEM_TAG`  | Pin the wrapper to a specific system release tag (e.g. `ai-engineering-system-v0.6.0`). When unset, the wrapper queries the remote and clones the latest `ai-engineering-system-v*` tag. Falls back to the default branch only when the lookup fails. |
 | `AI_ENG_KEEP_TMP=1`  | Keep the temporary clone on exit (debugging). |
 
 ## requirements
@@ -49,7 +50,10 @@ The `--` separator is required by `npm create` — every flag after it is forwar
 
 1. If `AI_ENG_SYSTEM_HOME` is set and points at a valid checkout, use it.
 2. Otherwise, walk up from the wrapper's install dir looking for a sibling `scripts/init-project.sh` (this covers running the wrapper from inside the system monorepo during development).
-3. Otherwise, shallow-clone the public repo at the tag matching this package's version into a temp dir, then run from there.
+3. Otherwise, look up the system version to clone:
+   - If `AI_ENG_SYSTEM_TAG` is set, use that tag.
+   - Otherwise, query the remote for the latest `ai-engineering-system-v*` tag and use it.
+   - Fall back to the default branch only when the lookup fails.
 
 The wrapper itself does nothing except locate the system source, verify bash, and exec `init-project.sh`. All bootstrap logic lives in the system repo.
 
