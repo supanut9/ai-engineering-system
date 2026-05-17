@@ -2,16 +2,33 @@
 
 Reusable AI software delivery system.
 
-## Quickstart
+## Install
 
-Bootstrap a new project from this system:
+Three supported install paths:
 
 ```bash
+# A. Homebrew (macOS / Linuxbrew)
+brew install supanut9/ai-engineering-system/create-ai-engineering-system
+
+# B. npm (any platform with Node + git)
+npm create ai-engineering-system@latest -- --name my-app --stack go-gin-hexagonal
+
+# C. Direct from this repo (system contributors)
 ./scripts/init-project.sh --name my-app --stack go-gin-hexagonal --agent claude
+```
+
+The Homebrew and npm paths produce identical projects — they both wrap `scripts/init-project.sh` at the system's latest release tag.
+
+## Quickstart
+
+```bash
+create-ai-engineering-system --name my-app --stack nextjs-default --package-manager bun --agent claude
 cd my-app && make setup && make test
 ```
 
-Available stacks: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`.
+Available stacks: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`, `fastify-hexagonal`, `fastapi-layered`, `react-native-expo`, `rust-axum-hexagonal`.
+
+Common flags: `--agent {claude|codex|both}`, `--package-manager {npm|bun}` (Node stacks), `--no-git`, `--target <path>`.
 
 See [`examples/hello-todo-go/`](examples/hello-todo-go/) for a fully filled-in reference project that walks every workflow phase end-to-end.
 
