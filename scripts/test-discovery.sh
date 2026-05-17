@@ -175,6 +175,7 @@ for f in "${CHECK_FILES[@]}"; do
     if [[ -e "${abs}" ]]; then
       (( PASS++ )) || true
     else
+      # shellcheck disable=SC2016
       printf '[FAIL] %s references `%s` but %s does not exist in the project\n' \
         "${rel_f}" "${ref_path}" "${abs}" >&2
       (( FAIL++ )) || true
