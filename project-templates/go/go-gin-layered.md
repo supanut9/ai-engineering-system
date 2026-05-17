@@ -77,22 +77,7 @@ docs/
 
 ## Naming Conventions
 
-Per [Effective Go](https://go.dev/doc/effective_go), verified 2026.
-
-| Thing | Convention | Example |
-|---|---|---|
-| Source file | `lowercase.go` or `snake_case_test.go` for tests | `handler.go`, `handler_test.go` |
-| Package | `lowercase`, single word, no underscores | `package todo` |
-| Exported identifier | `MixedCaps` | `func NewService`, `type Repository` |
-| Unexported identifier | `mixedCaps` | `func parseInput`, `var defaultPort` |
-| Constants | `MixedCaps` or `mixedCaps` (not SCREAMING) | `const MaxRetries = 3` |
-| Acronyms | preserve case throughout | `HTTPServer`, `userID` |
-| One-method interface | `<Verb>er` | `Reader`, `TodoSaver` |
-| Method receiver | short, 1–2 letters | `func (s *Service)` |
-| Error sentinels | prefix `Err` | `ErrNotFound` |
-
-**Context first:** every function touching IO takes `ctx context.Context` as
-its first parameter. **Tests are table-driven** by default.
+See `.ai/conventions/naming-conventions.md` § "Go" for the full table.
 
 ## Notes
 

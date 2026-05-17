@@ -75,19 +75,7 @@ docs/
 
 ## Naming Conventions
 
-Per the [NestJS official style](https://docs.nestjs.com/), verified 2026.
-
-| Thing | Convention | Example |
-|---|---|---|
-| File | `kebab-case.<role>.ts` (suffix is part of the name) | `users.controller.ts`, `users.service.ts`, `users.module.ts`, `create-user.dto.ts` |
-| Class | `PascalCase` + role suffix | `UsersController`, `UsersService`, `UsersModule`, `CreateUserDto` |
-| Method | `camelCase` verb-first | `findAll()`, `createUser()`, `softDelete()` |
-| Variable / param / private field | `camelCase` | `userId`, `private readonly repo` |
-| Constants | `SCREAMING_SNAKE_CASE` at module scope; `PascalCase` only for enums | `const DEFAULT_PAGE_SIZE = 20` |
-| Interfaces / types | `PascalCase`, no `I` prefix | `interface Repository` (not `IRepository`) |
-| DTO classes | `<Verb><Noun>Dto` | `CreateUserDto`, `UpdateUserDto` |
-| Test file | `<thing>.spec.ts` next to the source | `users.service.spec.ts` |
-| Entity | `<Noun>.entity.ts`, class `<Noun>` | `user.entity.ts`, class `User` |
+See `.ai/conventions/naming-conventions.md` § "TypeScript + React" for the full table. See the "NestJS" subsection for the `<name>.controller.ts` / `UsersController` role-suffix pattern.
 
 ## Module and DI Patterns
 

@@ -636,6 +636,12 @@ if [[ -n "${_bp}" ]] && [[ -f "${SYSTEM_ROOT}/project-templates/${_bp}" ]]; then
   info "  copied stack conventions: .ai/conventions/stack.md (from ${_bp})"
 fi
 
+# Cross-language naming conventions reference; stack.md links into specific sections.
+if [[ -f "${SYSTEM_ROOT}/standards/naming-conventions.md" ]]; then
+  cp "${SYSTEM_ROOT}/standards/naming-conventions.md" "${CONVENTIONS_DIR}/naming-conventions.md"
+  info "  copied naming conventions: .ai/conventions/naming-conventions.md"
+fi
+
 # Core workflow docs the agent needs at every session.
 _workflow_docs=(
   "workflow/ai-workflow.md"

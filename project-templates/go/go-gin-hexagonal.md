@@ -84,19 +84,7 @@ docs/
 
 ## Naming Conventions
 
-Per [Effective Go](https://go.dev/doc/effective_go) and the Go community style, verified 2026.
-
-| Thing | Convention | Example |
-|---|---|---|
-| Source file | `lowercase.go` or `snake_case_test.go` for tests | `handler.go`, `handler_test.go` |
-| Package | `lowercase`, single word, no underscores | `package todo`, `package httpapi` |
-| Exported identifier | `MixedCaps` (PascalCase) | `func NewService`, `type Repository` |
-| Unexported identifier | `mixedCaps` (camelCase) | `func parseInput`, `var defaultPort` |
-| Constants | `MixedCaps` or `mixedCaps` (not SCREAMING) | `const MaxRetries = 3` |
-| Acronyms | preserve case throughout | `HTTPServer`, `userID`, `parseURL` |
-| Interface name | one-method interfaces named `<Verb>er` | `Reader`, `Closer`, `TodoSaver` |
-| Method receiver | short, 1–2 letters, type-based | `func (s *Service) Get(...)` |
-| Error identifier | prefix `Err` for sentinels, `<Op>Error` for types | `ErrNotFound`, `type ValidationError` |
+See `.ai/conventions/naming-conventions.md` § "Go" for the full table.
 
 ## Function and Error Patterns
 

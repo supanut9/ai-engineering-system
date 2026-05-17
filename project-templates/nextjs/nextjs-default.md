@@ -67,27 +67,7 @@ docs/
 
 ## Naming Conventions
 
-Verified against 2026 community consensus (Next.js docs, ESLint 10 migration guide, React 19 patterns).
-
-| Thing | Convention | Example |
-|---|---|---|
-| Component file | `kebab-case.tsx` | `user-profile.tsx` |
-| Component identifier inside | `PascalCase` | `export function UserProfile() {}` |
-| Hook file | `kebab-case` starting with `use-` | `use-current-user.ts` |
-| Hook identifier inside | `camelCase` starting with `use` | `export function useCurrentUser()` |
-| Utility / service file | `kebab-case.ts` | `format-date.ts` |
-| Function inside | `camelCase` | `formatDate()` |
-| Types/interfaces file | `kebab-case.ts` | `user-types.ts` |
-| Type identifier inside | `PascalCase` | `interface User {}` |
-| Variables, props, state | `camelCase` | `firstName`, `isLoading` |
-| Constants | `SCREAMING_SNAKE_CASE` | `MAX_RETRIES` |
-| Event handlers (internal) | `camelCase` prefixed `handle…` | `handleSubmit` |
-| Event handler props | `camelCase` prefixed `on…` | `onChange` |
-
-**Why kebab-case for files:** avoids case-sensitivity collisions between
-macOS / Windows (case-insensitive) and Linux / CI (case-sensitive). The
-Next.js route conventions (`page.tsx`, `layout.tsx`, `route.ts`) already
-follow this style; matching it for everything else keeps the tree uniform.
+See `.ai/conventions/naming-conventions.md` § "TypeScript + React" for the full table (kebab-case files, PascalCase components, named exports, etc.). This file bundles into every bootstrapped project.
 
 ## Component and Export Patterns
 

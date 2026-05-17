@@ -95,19 +95,7 @@ docs/
 
 ## Naming Conventions
 
-Verified against current Fastify + TypeScript community style, 2026.
-
-| Thing | Convention | Example |
-|---|---|---|
-| File | `kebab-case.ts` | `todo-routes.ts`, `todo-service.ts` |
-| Function / handler | `camelCase` verb-first | `createTodo`, `listTodos` |
-| Class | `PascalCase` (only when needed; prefer plain functions + closures) | `class Validator` |
-| Type / interface | `PascalCase`, no `I` prefix | `type CreateTodoBody`, `interface TodoRepository` |
-| Zod schema variable | `PascalCase` + `Schema` suffix | `const CreateTodoSchema = z.object(...)` |
-| Inferred type | `z.infer<typeof XSchema>` | `type CreateTodo = z.infer<typeof CreateTodoSchema>` |
-| Test file | `<thing>.test.ts` next to the source | `todo-service.test.ts` |
-| Route URL | `kebab-case` | `/v1/todo-lists` |
-| Plugin function | `register<Thing>` | `registerTodoRoutes(app)` |
+See `.ai/conventions/naming-conventions.md` § "TypeScript + React" for the full table. See the "Fastify" subsection for the Zod schema + plugin patterns specific to this stack.
 
 ## Function and Handler Patterns
 
