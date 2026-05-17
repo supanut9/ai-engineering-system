@@ -591,6 +591,50 @@ if [[ "${ARG_PACKAGE_MANAGER}" == "bun" ]] && [[ "${_is_node_stack}" == "true" ]
 fi
 
 # ============================================================
+# Step 5d: Copy stack conventions + core workflow docs into the project
+# so the agent can read them on every session without needing the system repo.
+# ============================================================
+CONVENTIONS_DIR="${TARGET_DIR}/.ai/conventions"
+mkdir -p "${CONVENTIONS_DIR}"
+
+# Map stack -> project-template blueprint path.
+case "${ARG_STACK}" in
+  go-gin-layered)        _bp="go/go-gin-layered.md" ;;
+  go-gin-clean)          _bp="go/go-gin-clean.md" ;;
+  go-gin-hexagonal)      _bp="go/go-gin-hexagonal.md" ;;
+  nestjs-layered)        _bp="nestjs/nestjs-layered.md" ;;
+  nextjs-default)        _bp="nextjs/nextjs-default.md" ;;
+  fastify-hexagonal)     _bp="typescript/fastify-hexagonal.md" ;;
+  fastapi-layered)       _bp="python/fastapi-layered.md" ;;
+  react-native-expo)     _bp="mobile/react-native-expo.md" ;;
+  rust-axum-hexagonal)   _bp="rust/axum-hexagonal.md" ;;
+  *)                     _bp="" ;;
+esac
+
+if [[ -n "${_bp}" ]] && [[ -f "${SYSTEM_ROOT}/project-templates/${_bp}" ]]; then
+  cp "${SYSTEM_ROOT}/project-templates/${_bp}" "${CONVENTIONS_DIR}/stack.md"
+  info "  copied stack conventions: .ai/conventions/stack.md (from ${_bp})"
+fi
+
+# Core workflow docs the agent needs at every session.
+_workflow_docs=(
+  "workflow/ai-workflow.md"
+  "workflow/phase-gates.md"
+  "workflow/subagent-contract.md"
+  "workflow/task-lifecycle.md"
+  "workflow/ai-discovery.md"
+)
+
+mkdir -p "${CONVENTIONS_DIR}/workflow"
+for _doc in "${_workflow_docs[@]}"; do
+  _src="${SYSTEM_ROOT}/${_doc}"
+  if [[ -f "${_src}" ]]; then
+    cp "${_src}" "${CONVENTIONS_DIR}/${_doc}"
+  fi
+done
+info "  copied core workflow docs into .ai/conventions/workflow/"
+
+# ============================================================
 # Step 6: Git init + initial commit
 # ============================================================
 if [[ "${ARG_GIT}" == "true" ]]; then
