@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Releases are managed automatically by [release-please](https://github.com/googleapis/release-please-action). Commits on `main` that follow Conventional Commits drive the next version bump and the entries below; see the contributing guide for the format.
 
+## [0.8.0](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.7.2...ai-engineering-system-v0.8.0) (2026-05-17)
+
+
+### Features
+
+* **codex:** bring AGENTS.md to parity with CLAUDE.md + ship it ([#41](https://github.com/supanut9/ai-engineering-system/issues/41)) ([9eeea25](https://github.com/supanut9/ai-engineering-system/commit/9eeea2551d543fbbdbb8cd8c2a4e4bed831b115e))
+* **init:** bundle stack conventions + core workflow docs into project ([#40](https://github.com/supanut9/ai-engineering-system/issues/40)) ([3ca7b6b](https://github.com/supanut9/ai-engineering-system/commit/3ca7b6bce11d801dfa4f76086192d17f75eacc57))
+* **nextjs+ai:** align with 2026 best practices + clarify AI discovery ([#37](https://github.com/supanut9/ai-engineering-system/issues/37)) ([556939e](https://github.com/supanut9/ai-engineering-system/commit/556939e8ef7c210891229e6fae8139824b567b1d))
+* **stacks:** apply 2026 best practices across all stack templates ([#39](https://github.com/supanut9/ai-engineering-system/issues/39)) ([5e107c4](https://github.com/supanut9/ai-engineering-system/commit/5e107c4fa39a3ff6e74eeb25b691d6c3763b5c5e))
+
 ## [0.7.2](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.7.1...ai-engineering-system-v0.7.2) (2026-05-17)
 
 
