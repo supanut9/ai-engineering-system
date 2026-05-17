@@ -240,6 +240,10 @@ if [[ "${ARG_CHECK}" == "true" ]]; then
   esac
   case "${ARG_AGENT}" in
     codex|both)
+      _diff_file \
+        "${SYSTEM_ROOT}/codex/AGENTS.md" \
+        "${TARGET_DIR}/AGENTS.md" \
+        "AGENTS.md" || DRIFT=1
       _diff_tree \
         "${SYSTEM_ROOT}/codex/.codex" \
         "${TARGET_DIR}/.codex" \
@@ -301,6 +305,13 @@ _sync_claude() {
 
 _sync_codex() {
   info "  Syncing Codex adapter"
+  if [[ -f "${CODEX_SRC}/AGENTS.md" ]]; then
+    cp "${CODEX_SRC}/AGENTS.md" "${TARGET_DIR}/AGENTS.md"
+    info "    updated: AGENTS.md"
+  else
+    warn "    codex/AGENTS.md not found in system — skipping"
+  fi
+
   if [[ -d "${CODEX_SRC}/.codex" ]]; then
     mkdir -p "${TARGET_DIR}/.codex"
     cp -R "${CODEX_SRC}/.codex/." "${TARGET_DIR}/.codex/"
