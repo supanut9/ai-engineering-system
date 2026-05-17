@@ -2135,6 +2135,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#function-and-error-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function and Error Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workspace-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspace Note
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3297,6 +3330,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#function-and-error-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function and Error Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workspace-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workspace Note
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3421,6 +3487,107 @@ before publishing.</p>
 <li><code>.ai/workflow/workflow-state.md</code></li>
 <li><code>.ai/workflow/active-task.md</code></li>
 </ul>
+<h2 id="naming-conventions">Naming Conventions<a class="headerlink" href="#naming-conventions" title="Permanent link">&para;</a></h2>
+<p>Per the <a href="https://rust-lang.github.io/api-guidelines/naming.html">Rust API Guidelines</a> and the <a href="https://doc.rust-lang.org/nightly/style-guide/">Rust style guide</a>, verified 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Convention</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source file / module</td>
+<td><code>snake_case.rs</code></td>
+<td><code>todo_service.rs</code>, <code>health.rs</code></td>
+</tr>
+<tr>
+<td>Crate / package</td>
+<td><code>kebab-case</code> (Cargo) → <code>snake_case</code> inside (auto-converted)</td>
+<td><code>Cargo.toml: name = "my-service"</code> → <code>extern crate my_service</code></td>
+</tr>
+<tr>
+<td>Module path</td>
+<td><code>snake_case::snake_case</code></td>
+<td><code>mod adapters::inbound::http</code></td>
+</tr>
+<tr>
+<td>Type / struct / enum / trait</td>
+<td><code>UpperCamelCase</code></td>
+<td><code>struct TodoService</code>, <code>enum AppError</code>, <code>trait Repository</code></td>
+</tr>
+<tr>
+<td>Function / method</td>
+<td><code>snake_case</code></td>
+<td><code>fn create_todo()</code>, <code>async fn find_by_id()</code></td>
+</tr>
+<tr>
+<td>Variable / parameter</td>
+<td><code>snake_case</code></td>
+<td><code>let user_id = ...</code></td>
+</tr>
+<tr>
+<td>Constants and statics</td>
+<td><code>SCREAMING_SNAKE_CASE</code></td>
+<td><code>const MAX_RETRIES: u32 = 3;</code></td>
+</tr>
+<tr>
+<td>Enum variant</td>
+<td><code>UpperCamelCase</code></td>
+<td><code>enum Error { NotFound, Invalid { reason: String } }</code></td>
+</tr>
+<tr>
+<td>Lifetime parameter</td>
+<td>short lowercase prefixed <code>'</code></td>
+<td><code>'a</code>, <code>'de</code>, <code>'static</code></td>
+</tr>
+<tr>
+<td>Generic type parameter</td>
+<td>single <code>UpperCamelCase</code> letter, <code>T</code> by default</td>
+<td><code>fn map&lt;T, U&gt;(...)</code></td>
+</tr>
+<tr>
+<td>Macro</td>
+<td><code>snake_case!</code></td>
+<td><code>assert_eq!</code>, <code>tracing::info!</code></td>
+</tr>
+<tr>
+<td>Trait conversion</td>
+<td><code>as_/to_/into_</code> per ownership</td>
+<td><code>as_str</code>, <code>to_string</code>, <code>into_inner</code></td>
+</tr>
+<tr>
+<td>Constructor</td>
+<td><code>new</code>, or <code>with_&lt;field&gt;</code> for variants</td>
+<td><code>Server::new()</code>, <code>Server::with_port(8080)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="function-and-error-patterns">Function and Error Patterns<a class="headerlink" href="#function-and-error-patterns" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Errors are types, not panics.</strong> Library code returns <code>Result&lt;T, E&gt;</code> everywhere. Use <code>thiserror</code> for domain error enums; <code>anyhow::Error</code> only at adapter boundaries or in <code>main</code>.</li>
+<li><strong><code>?</code> over <code>unwrap()</code>.</strong> <code>unwrap()</code> and <code>expect()</code> are only acceptable in tests, in <code>main()</code> during startup, or when a <code>match</code> proves the variant.</li>
+<li><strong>No <code>pub</code> by default.</strong> Items are private unless explicitly exposed. Use <code>pub(crate)</code> to expose within the crate but not externally.</li>
+<li><strong>Module re-exports at crate root</strong> (<code>lib.rs</code>) shape the public API; nested modules are an implementation detail.</li>
+<li><strong>Tests live next to the code</strong> in <code>#[cfg(test)] mod tests { ... }</code> for unit scope, under <code>tests/</code> for integration scope (each file is its own binary).</li>
+<li><strong><code>cargo clippy -- -D warnings</code></strong> is the lint gate. <code>cargo fmt --check</code> is the format gate. Both run in CI.</li>
+</ul>
+<h2 id="workspace-note">Workspace Note<a class="headerlink" href="#workspace-note" title="Permanent link">&para;</a></h2>
+<p>The skeleton ships as a single-crate package. When the project grows past
+~5 logical concerns or needs to share types between a binary and a library,
+convert to a Cargo workspace:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[workspace]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">members</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;app&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;domain&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;adapters&quot;</span><span class="p">]</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">resolver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3&quot;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">[workspace.dependencies]</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">axum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.8&quot;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.45&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;full&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Then declare <code>axum = { workspace = true }</code> in each member's <code>Cargo.toml</code>.
+This eliminates version drift across the workspace.</p>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>use axum only as an inbound adapter; the core never imports <code>axum</code> or <code>tokio</code>

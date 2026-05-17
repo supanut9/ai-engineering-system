@@ -1995,6 +1995,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3297,6 +3308,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3401,6 +3423,71 @@
 <li><code>.ai/workflow/workflow-state.md</code></li>
 <li><code>.ai/workflow/active-task.md</code></li>
 </ul>
+<h2 id="naming-conventions">Naming Conventions<a class="headerlink" href="#naming-conventions" title="Permanent link">&para;</a></h2>
+<p>Per <a href="https://go.dev/doc/effective_go">Effective Go</a>, verified 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Convention</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source file</td>
+<td><code>lowercase.go</code> or <code>snake_case_test.go</code> for tests</td>
+<td><code>usecase.go</code>, <code>usecase_test.go</code></td>
+</tr>
+<tr>
+<td>Package</td>
+<td><code>lowercase</code>, single word, no underscores</td>
+<td><code>package usecase</code></td>
+</tr>
+<tr>
+<td>Exported identifier</td>
+<td><code>MixedCaps</code></td>
+<td><code>func NewCreateTodo</code>, <code>type TodoRepository</code></td>
+</tr>
+<tr>
+<td>Unexported identifier</td>
+<td><code>mixedCaps</code></td>
+<td><code>func mapToDTO</code></td>
+</tr>
+<tr>
+<td>Constants</td>
+<td><code>MixedCaps</code> or <code>mixedCaps</code> (not SCREAMING)</td>
+<td><code>const MaxRetries = 3</code></td>
+</tr>
+<tr>
+<td>Acronyms</td>
+<td>preserve case throughout</td>
+<td><code>HTTPServer</code>, <code>userID</code></td>
+</tr>
+<tr>
+<td>One-method interface</td>
+<td><code>&lt;Verb&gt;er</code></td>
+<td><code>Reader</code>, <code>TodoSaver</code></td>
+</tr>
+<tr>
+<td>Method receiver</td>
+<td>short, 1–2 letters</td>
+<td><code>func (u *CreateTodo)</code></td>
+</tr>
+<tr>
+<td>Error sentinels</td>
+<td>prefix <code>Err</code></td>
+<td><code>ErrNotFound</code></td>
+</tr>
+<tr>
+<td>Use-case naming</td>
+<td><code>&lt;Verb&gt;&lt;Noun&gt;</code> per <code>application/usecase/</code> file</td>
+<td><code>create_todo.go</code> exports <code>CreateTodo</code> struct</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Context first</strong> on every IO-touching function. <strong>Tests are table-driven</strong>.
+Domain entities live in <code>domain/</code>; never import adapter or framework packages from there.</p>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>use Gin only as a delivery adapter</li>

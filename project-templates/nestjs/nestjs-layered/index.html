@@ -2051,6 +2051,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-and-di-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module and DI Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3297,6 +3330,39 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-and-di-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module and DI Patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3397,6 +3463,78 @@
 <li><code>.ai/workflow/project-context.md</code></li>
 <li><code>.ai/workflow/workflow-state.md</code></li>
 <li><code>.ai/workflow/active-task.md</code></li>
+</ul>
+<h2 id="naming-conventions">Naming Conventions<a class="headerlink" href="#naming-conventions" title="Permanent link">&para;</a></h2>
+<p>Per the <a href="https://docs.nestjs.com/">NestJS official style</a>, verified 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Convention</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><code>kebab-case.&lt;role&gt;.ts</code> (suffix is part of the name)</td>
+<td><code>users.controller.ts</code>, <code>users.service.ts</code>, <code>users.module.ts</code>, <code>create-user.dto.ts</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>PascalCase</code> + role suffix</td>
+<td><code>UsersController</code>, <code>UsersService</code>, <code>UsersModule</code>, <code>CreateUserDto</code></td>
+</tr>
+<tr>
+<td>Method</td>
+<td><code>camelCase</code> verb-first</td>
+<td><code>findAll()</code>, <code>createUser()</code>, <code>softDelete()</code></td>
+</tr>
+<tr>
+<td>Variable / param / private field</td>
+<td><code>camelCase</code></td>
+<td><code>userId</code>, <code>private readonly repo</code></td>
+</tr>
+<tr>
+<td>Constants</td>
+<td><code>SCREAMING_SNAKE_CASE</code> at module scope; <code>PascalCase</code> only for enums</td>
+<td><code>const DEFAULT_PAGE_SIZE = 20</code></td>
+</tr>
+<tr>
+<td>Interfaces / types</td>
+<td><code>PascalCase</code>, no <code>I</code> prefix</td>
+<td><code>interface Repository</code> (not <code>IRepository</code>)</td>
+</tr>
+<tr>
+<td>DTO classes</td>
+<td><code>&lt;Verb&gt;&lt;Noun&gt;Dto</code></td>
+<td><code>CreateUserDto</code>, <code>UpdateUserDto</code></td>
+</tr>
+<tr>
+<td>Test file</td>
+<td><code>&lt;thing&gt;.spec.ts</code> next to the source</td>
+<td><code>users.service.spec.ts</code></td>
+</tr>
+<tr>
+<td>Entity</td>
+<td><code>&lt;Noun&gt;.entity.ts</code>, class <code>&lt;Noun&gt;</code></td>
+<td><code>user.entity.ts</code>, class <code>User</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="module-and-di-patterns">Module and DI Patterns<a class="headerlink" href="#module-and-di-patterns" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Feature-based layout:</strong> one module per feature; controllers, services, DTOs, entities, and tests in the same folder. Avoid splitting by technical layer.</li>
+<li><strong>Export only what other modules need to inject.</strong> A module that doesn't <code>exports:</code> a provider keeps it private — that's the right default.</li>
+<li><strong>Constructor injection.</strong> Avoid property injection (<code>@Inject()</code> on fields) except when constructor injection is impossible (circular dependencies).</li>
+<li><strong>No business logic in controllers.</strong> Controllers translate HTTP → DTO → service call → response shape. Validation lives in <code>class-validator</code> decorators on DTOs.</li>
+<li><strong>One <code>@Module()</code> per feature folder</strong> with <code>imports/controllers/providers/exports</code> always in that order. New devs find what they need faster.</li>
+</ul>
+<h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Unit tests</strong> use <code>Test.createTestingModule({...}).compile()</code> with <code>useValue</code> mocks for collaborators. Test the service, not the controller, by default.</li>
+<li><strong>e2e tests</strong> under <code>test/</code> use <code>supertest</code> against <code>app.getHttpServer()</code>. One file per feature.</li>
+<li><strong>The v12 roadmap moves the default test runner to Vitest</strong> (ESM-default). For v11 stick with Jest 30 + ts-jest; migrate when v12 lands.</li>
 </ul>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
