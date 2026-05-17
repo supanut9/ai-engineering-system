@@ -99,6 +99,17 @@ jobs:
       - name: Run verify-example for hello-todo-rust
         run: ./scripts/verify-example.sh --example hello-todo-rust
 
+  test-discovery:
+    name: AI-discovery self-test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        agent: [claude, codex, both]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run discovery self-test
+        run: ./scripts/test-discovery.sh --agent ${{ matrix.agent }}
+
   smoke-npm-wrapper:
     name: Smoke-test npm create wrapper
     runs-on: ubuntu-latest
