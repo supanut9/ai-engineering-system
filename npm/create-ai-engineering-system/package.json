@@ -1,6 +1,6 @@
 {
   "name": "create-ai-engineering-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bootstrap a new project from the AI Engineering System via `npm create ai-engineering-system@latest`.",
   "type": "module",
   "bin": {

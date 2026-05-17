@@ -126,18 +126,45 @@ if (process.env.AI_ENG_SYSTEM_HOME) {
     info(`Using local system at ${systemHome} (walked up from wrapper)`);
   } else {
     tmpClone = mkdtempSync(join(tmpdir(), "ai-eng-system-"));
-    const tag = `v${PKG_VERSION}`;
-    info(`Cloning ai-engineering-system @ ${tag} into ${tmpClone}`);
-    let cloneOk = false;
-    try {
-      execFileSync("git", [
-        "clone", "--depth", "1", "--branch", tag, REPO_URL, tmpClone
-      ], { stdio: ["ignore", "inherit", "inherit"] });
-      cloneOk = true;
-    } catch {
-      warn(`Tag ${tag} not found upstream; falling back to default branch.`);
+
+    // Resolve the system version to clone. Precedence:
+    //   1. AI_ENG_SYSTEM_TAG env var (caller pinned a specific tag).
+    //   2. The latest `ai-engineering-system-v*` tag advertised by the remote.
+    //   3. The default branch (last resort, unpinned).
+    let systemTag = process.env.AI_ENG_SYSTEM_TAG ?? null;
+
+    if (!systemTag) {
+      try {
+        const out = execFileSync("git", [
+          "ls-remote", "--tags", "--refs", "--sort=-v:refname",
+          REPO_URL, "ai-engineering-system-v*"
+        ], { encoding: "utf8" });
+        // Each line: <sha>\trefs/tags/ai-engineering-system-vX.Y.Z
+        const firstLine = out.split("\n").find(Boolean);
+        if (firstLine) {
+          const m = firstLine.match(/refs\/tags\/(ai-engineering-system-v[\d.]+)/);
+          if (m) systemTag = m[1];
+        }
+      } catch (err) {
+        warn(`git ls-remote failed (${err?.message ?? err}); will try the default branch.`);
+      }
     }
+
+    let cloneOk = false;
+    if (systemTag) {
+      info(`Cloning ai-engineering-system @ ${systemTag} into ${tmpClone}`);
+      try {
+        execFileSync("git", [
+          "clone", "--depth", "1", "--branch", systemTag, REPO_URL, tmpClone
+        ], { stdio: ["ignore", "inherit", "inherit"] });
+        cloneOk = true;
+      } catch {
+        warn(`Tag ${systemTag} clone failed; falling back to default branch.`);
+      }
+    }
+
     if (!cloneOk) {
+      info(`Cloning ai-engineering-system @ default branch into ${tmpClone}`);
       try {
         execFileSync("git", [
           "clone", "--depth", "1", REPO_URL, tmpClone
