@@ -54,12 +54,26 @@ source "${SCRIPT_DIR}/lib/git.sh"
 # ============================================================
 # Read system version
 # ============================================================
+# Prefer .release-please-manifest.json — release-please always bumps it on
+# every release, so it never lags the actual tag. Fall back to the plain
+# VERSION file when the manifest is absent (e.g. when running from a
+# tarball install that strips dotfiles).
+MANIFEST_FILE="${SYSTEM_ROOT}/.release-please-manifest.json"
 VERSION_FILE="${SYSTEM_ROOT}/VERSION"
-if [[ -f "${VERSION_FILE}" ]]; then
+SYSTEM_VERSION="unknown"
+
+if [[ -f "${MANIFEST_FILE}" ]]; then
+  # Grep the "." key value; no jq dependency.
+  SYSTEM_VERSION="$(grep -E '^\s*"\.":' "${MANIFEST_FILE}" | sed -E 's/.*"([0-9]+\.[0-9]+\.[0-9]+)".*/\1/' | head -1)"
+fi
+
+if [[ "${SYSTEM_VERSION}" == "unknown" || -z "${SYSTEM_VERSION}" ]] && [[ -f "${VERSION_FILE}" ]]; then
   SYSTEM_VERSION="$(tr -d '[:space:]' < "${VERSION_FILE}")"
-else
+fi
+
+if [[ -z "${SYSTEM_VERSION}" ]]; then
   SYSTEM_VERSION="unknown"
-  warn "VERSION file not found at ${VERSION_FILE}; using 'unknown'"
+  warn "Could not resolve system version from manifest or VERSION file"
 fi
 
 # ============================================================
