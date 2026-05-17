@@ -8,9 +8,12 @@ Before your first reply in a session, read these in order:
 
 1. `.ai/workflow/project-context.md` — system_version, stack, goal, constraints, locked non-goals.
 2. `.ai/workflow/workflow-state.md` — `Current Phase`, `Next Step`, active risks, blockers.
-3. (If present) `.ai/workflow/active-task.md` — the unit of work currently in flight.
+3. `.ai/conventions/stack.md` — the project-template blueprint for this stack, with **naming conventions, folder layout, and function/pattern rules**. These are non-negotiable when writing code.
+4. (If present) `.ai/workflow/active-task.md` — the unit of work currently in flight.
 
 State the current phase in one sentence at the start of your first reply so the user knows you have context.
+
+Reference material when needed (already in the project at `.ai/conventions/workflow/`): `ai-workflow.md` (phase definitions), `phase-gates.md` (gate criteria), `subagent-contract.md` (parallel-lanes pattern), `task-lifecycle.md` (Phase 5 task execution), `ai-discovery.md` (the three-layer discovery model).
 
 ## When the user asks for implementation work
 

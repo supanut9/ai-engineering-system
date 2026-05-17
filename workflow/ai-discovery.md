@@ -32,12 +32,19 @@ phase artifacts), not in `CLAUDE.md`.
 
 Files in this layer are read only when the agent is instructed to
 look. The instructions come from `CLAUDE.md` (Layer 1) or from a
-skill that fires.
+skill that fires. All of these files are **bundled into the
+bootstrapped project at init time**, so the agent never needs access
+to the system repo to read them.
 
 | File | When the agent reads it |
 |---|---|
 | `.ai/workflow/project-context.md` | On every new session, as part of the boot ritual in `CLAUDE.md` |
 | `.ai/workflow/workflow-state.md` | Same — used to know the current phase + next step |
+| `.ai/conventions/stack.md` | On every session — the chosen project-template blueprint (naming conventions, folder layout, function/pattern rules) |
+| `.ai/conventions/workflow/ai-workflow.md` | When a skill or phase question references the 9-phase model |
+| `.ai/conventions/workflow/phase-gates.md` | When checking whether a phase can advance |
+| `.ai/conventions/workflow/subagent-contract.md` | When splitting work into parallel lanes |
+| `.ai/conventions/workflow/task-lifecycle.md` | During Phase 5 task execution |
 | `.ai/workflow/active-task.md` | When Phase 5 is active and a task is in flight |
 | `.ai/workflow/service-map.md` | When the user asks about cross-app effects in a multi-service repo |
 | `docs/requirements/*.md` | When Phase 0–1 work is happening, or to reference acceptance criteria during Phase 5 |
