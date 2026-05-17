@@ -467,6 +467,12 @@ _copy_claude() {
 
 _copy_codex() {
   info "  Copying Codex adapter files"
+  if [[ -f "${CODEX_SRC}/AGENTS.md" ]]; then
+    cp "${CODEX_SRC}/AGENTS.md" "${TARGET_DIR}/AGENTS.md"
+  else
+    warn "  codex/AGENTS.md not found — skipping"
+  fi
+
   if [[ -d "${CODEX_SRC}/.codex" ]]; then
     mkdir -p "${TARGET_DIR}/.codex"
     cp -R "${CODEX_SRC}/.codex/." "${TARGET_DIR}/.codex/"
