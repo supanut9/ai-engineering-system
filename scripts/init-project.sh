@@ -122,6 +122,10 @@ Options:
   --git                       Initialise a git repository (default: on)
   --no-git                    Skip git initialisation
   --target <path>             Destination path  (default: ./<name>)
+  --verify                    After bootstrap, run "make setup && make test"
+                              in the target so you see a green project before
+                              opening it. Off by default (some stacks need a
+                              network pull on first install).
   --help, -h                  Print this help and exit
 
 Examples:
@@ -140,6 +144,7 @@ ARG_AGENT="claude"
 ARG_GIT=true
 ARG_TARGET=""
 ARG_PACKAGE_MANAGER="npm"
+ARG_VERIFY=false
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -162,6 +167,8 @@ while [[ $# -gt 0 ]]; do
     --target)
       [[ $# -lt 2 ]] && die "--target requires a value"
       ARG_TARGET="$2"; shift 2 ;;
+    --verify)
+      ARG_VERIFY=true; shift ;;
     --help|-h)
       usage; exit 0 ;;
     -*)
@@ -667,6 +674,30 @@ if [[ "${ARG_GIT}" == "true" ]]; then
   git_init_repo "${TARGET_DIR}" "main"
   git_initial_commit "${TARGET_DIR}" \
     "chore: bootstrap from ai-engineering-system v${SYSTEM_VERSION}"
+fi
+
+# ============================================================
+# Step 7: Optional post-bootstrap verify
+# ============================================================
+if [[ "${ARG_VERIFY}" == "true" ]]; then
+  info ""
+  info "Verifying generated project (--verify)"
+  if [[ ! -f "${TARGET_DIR}/Makefile" ]]; then
+    warn "  no Makefile in target — skipping verify"
+  else
+    if (cd "${TARGET_DIR}" && make setup); then
+      info "  make setup OK"
+    else
+      error "  make setup failed — review the output above"
+      exit 1
+    fi
+    if (cd "${TARGET_DIR}" && make test); then
+      info "  make test OK"
+    else
+      error "  make test failed — review the output above"
+      exit 1
+    fi
+  fi
 fi
 
 # ============================================================
