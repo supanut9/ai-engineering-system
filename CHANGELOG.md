@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Releases are managed automatically by [release-please](https://github.com/googleapis/release-please-action). Commits on `main` that follow Conventional Commits drive the next version bump and the entries below; see the contributing guide for the format.
 
+## [0.7.1](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.7.0...ai-engineering-system-v0.7.1) (2026-05-17)
+
+
+### Bug Fixes
+
+* **release:** bump VERSION to 0.7.0 and have release-please track it ([#32](https://github.com/supanut9/ai-engineering-system/issues/32)) ([f1bebc4](https://github.com/supanut9/ai-engineering-system/commit/f1bebc4c0bdf7fc231eda22df4b6f2be447f4fde))
+
 ## [0.7.0](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.6.0...ai-engineering-system-v0.7.0) (2026-05-17)
 
 
