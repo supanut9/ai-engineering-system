@@ -91,6 +91,7 @@ nav:
     - Logging and observability: standards/logging-observability.md
     - Security: standards/security-standards.md
     - Testing: standards/testing-standards.md
+    - Naming Conventions: standards/naming-conventions.md
   - Stacks:
     - Go: stacks/go.md
     - NestJS: stacks/nestjs.md

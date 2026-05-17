@@ -115,22 +115,7 @@ docs/
 
 ## Naming Conventions
 
-Per [PEP 8](https://peps.python.org/pep-0008/) and 2026 Python community style.
-
-| Thing | Convention | Example |
-|---|---|---|
-| Module (file) | `snake_case.py` | `todo_service.py`, `user_routes.py` |
-| Package (directory) | `snake_case` | `src/my_service/services/` |
-| Class | `PascalCase` | `class TodoService`, `class CreateTodoRequest` |
-| Function / method | `snake_case` | `def create_todo()`, `async def list_todos()` |
-| Variable / parameter | `snake_case` | `user_id`, `page_size` |
-| Constants | `SCREAMING_SNAKE_CASE` at module scope | `MAX_RETRIES = 3` |
-| Private | leading underscore | `_internal_helper()`, `_cache` |
-| Type alias | `PascalCase` | `TodoId: TypeAlias = str` |
-| Pydantic model | `PascalCase`, suffix by role | `CreateTodoRequest`, `TodoResponse`, `TodoInDB` |
-| Test file | `test_<thing>.py` | `test_todo_service.py` (pytest discovery) |
-| Test function | `test_<verb_phrase>` | `def test_creates_todo_with_tags():` |
-| FastAPI route URL | `kebab-case` plurals | `/v1/todo-lists`, `/v1/users` |
+See `.ai/conventions/naming-conventions.md` § "Python (FastAPI)" for the full table.
 
 ## Function and Type Patterns
 

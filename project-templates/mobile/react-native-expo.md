@@ -89,24 +89,7 @@ docs/
 
 ## Naming Conventions
 
-Verified against the 2026 React Native + Expo community style; same as the Next.js template since the React/TS layer is identical.
-
-| Thing | Convention | Example |
-|---|---|---|
-| Component file | `kebab-case.tsx` | `todo-list.tsx`, `add-todo-form.tsx` |
-| Component identifier inside | `PascalCase` | `export function TodoList() {}` |
-| Hook file | `use-<thing>.ts` | `use-todos.ts` |
-| Hook identifier inside | `useThing` (camelCase, must start with `use`) | `export function useTodos()` |
-| Utility / service file | `kebab-case.ts` | `format-date.ts`, `api-client.ts` |
-| Function inside | `camelCase` | `formatDate()` |
-| Types / interfaces file | `kebab-case.ts` | `todo-types.ts` |
-| Type identifier inside | `PascalCase` | `interface Todo` |
-| Variables / props / state | `camelCase` | `firstName`, `isLoading` |
-| Constants | `SCREAMING_SNAKE_CASE` | `MAX_TODOS` |
-| Event handler (internal) | `camelCase` prefixed `handle…` | `handlePress`, `handleSubmit` |
-| Event handler props | `camelCase` prefixed `on…` | `onPress`, `onChange` |
-| Expo Router route file | `kebab-case` (or `[param]` segment) | `app/todos/[id].tsx`, `app/(tabs)/profile.tsx` |
-| Test file | `<thing>.test.ts` or `__tests__/<thing>.test.tsx` | `todo-list.test.tsx` |
+See `.ai/conventions/naming-conventions.md` § "TypeScript + React" for the full table. The "Expo Router" subsection covers `[param]` segment syntax for route files.
 
 ## Component and Export Patterns
 

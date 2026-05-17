@@ -100,23 +100,7 @@ docs/
 
 ## Naming Conventions
 
-Per the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/naming.html) and the [Rust style guide](https://doc.rust-lang.org/nightly/style-guide/), verified 2026.
-
-| Thing | Convention | Example |
-|---|---|---|
-| Source file / module | `snake_case.rs` | `todo_service.rs`, `health.rs` |
-| Crate / package | `kebab-case` (Cargo) → `snake_case` inside (auto-converted) | `Cargo.toml: name = "my-service"` → `extern crate my_service` |
-| Module path | `snake_case::snake_case` | `mod adapters::inbound::http` |
-| Type / struct / enum / trait | `UpperCamelCase` | `struct TodoService`, `enum AppError`, `trait Repository` |
-| Function / method | `snake_case` | `fn create_todo()`, `async fn find_by_id()` |
-| Variable / parameter | `snake_case` | `let user_id = ...` |
-| Constants and statics | `SCREAMING_SNAKE_CASE` | `const MAX_RETRIES: u32 = 3;` |
-| Enum variant | `UpperCamelCase` | `enum Error { NotFound, Invalid { reason: String } }` |
-| Lifetime parameter | short lowercase prefixed `'` | `'a`, `'de`, `'static` |
-| Generic type parameter | single `UpperCamelCase` letter, `T` by default | `fn map<T, U>(...)` |
-| Macro | `snake_case!` | `assert_eq!`, `tracing::info!` |
-| Trait conversion | `as_/to_/into_` per ownership | `as_str`, `to_string`, `into_inner` |
-| Constructor | `new`, or `with_<field>` for variants | `Server::new()`, `Server::with_port(8080)` |
+See `.ai/conventions/naming-conventions.md` § "Rust" for the full table.
 
 ## Function and Error Patterns
 
