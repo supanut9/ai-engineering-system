@@ -79,6 +79,11 @@ VALID_STACKS=(
 
 VALID_AGENTS=("claude" "codex" "both")
 
+VALID_PACKAGE_MANAGERS=("npm" "bun")
+
+# Stacks where --package-manager is meaningful (Node-family).
+NODE_STACK_PREFIXES=("nextjs-" "nestjs-" "fastify-" "react-native-")
+
 # ============================================================
 # Usage
 # ============================================================
@@ -97,15 +102,18 @@ Required:
   --stack <stack>   One of: ${stacks_inline}
 
 Options:
-  --agent  <agent>  Agent adapter: claude | codex | both  (default: claude)
-  --git             Initialise a git repository (default: on)
-  --no-git          Skip git initialisation
-  --target <path>   Destination path  (default: ./<name>)
-  --help, -h        Print this help and exit
+  --agent  <agent>            Agent adapter: claude | codex | both  (default: claude)
+  --package-manager <pm>      For Node-family stacks: npm | bun  (default: npm)
+                              Converts the Makefile to use Bun and drops package-lock.json.
+  --git                       Initialise a git repository (default: on)
+  --no-git                    Skip git initialisation
+  --target <path>             Destination path  (default: ./<name>)
+  --help, -h                  Print this help and exit
 
 Examples:
   $(basename -- "$0") --name my-api --stack go-gin-hexagonal
   $(basename -- "$0") --name my-api --stack nestjs-layered --agent both --target ~/projects/my-api
+  $(basename -- "$0") --name my-web --stack nextjs-default --package-manager bun
 EOF
 }
 
@@ -117,9 +125,13 @@ ARG_STACK=""
 ARG_AGENT="claude"
 ARG_GIT=true
 ARG_TARGET=""
+ARG_PACKAGE_MANAGER="npm"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --package-manager)
+      [[ $# -lt 2 ]] && die "--package-manager requires a value"
+      ARG_PACKAGE_MANAGER="$2"; shift 2 ;;
     --name)
       [[ $# -lt 2 ]] && die "--name requires a value"
       ARG_NAME="$2"; shift 2 ;;
@@ -169,6 +181,24 @@ if ! contains_element "${ARG_AGENT}" "${VALID_AGENTS[@]}"; then
   die "Invalid --agent '${ARG_AGENT}'. Valid values: ${VALID_AGENTS[*]}"
 fi
 
+if ! contains_element "${ARG_PACKAGE_MANAGER}" "${VALID_PACKAGE_MANAGERS[@]}"; then
+  die "Invalid --package-manager '${ARG_PACKAGE_MANAGER}'. Valid values: ${VALID_PACKAGE_MANAGERS[*]}"
+fi
+
+# Detect whether the stack is Node-family so we know if --package-manager applies.
+_is_node_stack=false
+for _pfx in "${NODE_STACK_PREFIXES[@]}"; do
+  if [[ "${ARG_STACK}" == "${_pfx}"* ]]; then
+    _is_node_stack=true
+    break
+  fi
+done
+
+if [[ "${ARG_PACKAGE_MANAGER}" == "bun" ]] && [[ "${_is_node_stack}" == "false" ]]; then
+  warn "--package-manager bun is only meaningful for Node-family stacks (nextjs-*, nestjs-*, fastify-*, react-native-*) — ignoring for stack '${ARG_STACK}'."
+  ARG_PACKAGE_MANAGER="npm"
+fi
+
 # Resolve target directory.
 if [[ -z "${ARG_TARGET}" ]]; then
   ARG_TARGET="./${ARG_NAME}"
@@ -182,6 +212,7 @@ info "AI Engineering System v${SYSTEM_VERSION} — init-project"
 info "  project : ${PROJECT_NAME}"
 info "  stack   : ${ARG_STACK}"
 info "  agent   : ${ARG_AGENT}"
+info "  pkg-mgr : ${ARG_PACKAGE_MANAGER}"
 info "  git     : ${ARG_GIT}"
 info "  target  : ${TARGET_DIR}"
 
@@ -521,6 +552,42 @@ if [[ -d "${TOOLING_SRC}" ]]; then
   _copy_tooling_for_stack
 else
   warn "tooling/ not present in this system version — skipping tooling copy"
+fi
+
+# ============================================================
+# Step 5c: Convert Node Makefile + lockfile to Bun, if requested
+# ============================================================
+if [[ "${ARG_PACKAGE_MANAGER}" == "bun" ]] && [[ "${_is_node_stack}" == "true" ]]; then
+  info "Converting Node project to Bun (package-manager=bun)"
+
+  # Rewrite Makefile npm/npx calls to bun/bunx. -i.bak then unlink for portability
+  # across BSD (macOS) and GNU sed.
+  local_mk="${TARGET_DIR}/Makefile"
+  if [[ -f "${local_mk}" ]]; then
+    sed -i.bak \
+      -e 's|npm install|bun install|g' \
+      -e 's|npm test|bun test|g' \
+      -e 's|npm run |bun run |g' \
+      -e 's|npx |bunx |g' \
+      "${local_mk}"
+    rm -f "${local_mk}.bak"
+    info "  Rewrote Makefile to use bun/bunx"
+  fi
+
+  # Drop npm lockfile — Bun generates its own bun.lockb on first install.
+  if [[ -f "${TARGET_DIR}/package-lock.json" ]]; then
+    rm -f "${TARGET_DIR}/package-lock.json"
+    info "  Removed package-lock.json"
+  fi
+
+  # Append bun-specific .gitignore entries (bun.lockb IS committed; .bun cache isn't).
+  if [[ -f "${TARGET_DIR}/.gitignore" ]] && ! grep -q '^\.bun$' "${TARGET_DIR}/.gitignore" 2>/dev/null; then
+    {
+      echo ""
+      echo "# Bun"
+      echo ".bun/"
+    } >> "${TARGET_DIR}/.gitignore"
+  fi
 fi
 
 # ============================================================
