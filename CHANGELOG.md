@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Releases are managed automatically by [release-please](https://github.com/googleapis/release-please-action). Commits on `main` that follow Conventional Commits drive the next version bump and the entries below; see the contributing guide for the format.
 
+## [0.9.0](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.8.1...ai-engineering-system-v0.9.0) (2026-05-28)
+
+
+### Features
+
+* **bootstrap:** [ai-engineering-system] add astro starter template ([dc4c2fe](https://github.com/supanut9/ai-engineering-system/commit/dc4c2fe736cd14c5c527aac005099a889016ee2f))
+* **ci:** AI-discovery self-test catches broken boot-ritual refs ([#44](https://github.com/supanut9/ai-engineering-system/issues/44)) ([f3f6e56](https://github.com/supanut9/ai-engineering-system/commit/f3f6e56b352a05eafcac4c444f4519950b51e34a))
+* **examples:** [ai-engineering-system] scaffold astro reference example ([103aa77](https://github.com/supanut9/ai-engineering-system/commit/103aa771d7ad0ac0687ab86b1673d326fe5788ee))
+* **hooks:** SessionStart hook prints workflow phase on session start ([#51](https://github.com/supanut9/ai-engineering-system/issues/51)) ([e719c13](https://github.com/supanut9/ai-engineering-system/commit/e719c131f86d95539c8983eed2975bab5e1fd68f))
+* **init:** add --verify flag for post-bootstrap setup+test ([#50](https://github.com/supanut9/ai-engineering-system/issues/50)) ([75ca475](https://github.com/supanut9/ai-engineering-system/commit/75ca475a013f1defc07d1d0311e3544834ddc30e))
+* **scripts:** add upgrade-system.sh + fix doctor manifest read ([#46](https://github.com/supanut9/ai-engineering-system/issues/46)) ([d509b8e](https://github.com/supanut9/ai-engineering-system/commit/d509b8e708fd543d0a85eebcf23cce627ca7a12b))
+* **skills:** add explicit trigger phrasings to all 11 phase skills ([#49](https://github.com/supanut9/ai-engineering-system/issues/49)) ([f477c36](https://github.com/supanut9/ai-engineering-system/commit/f477c3686f2132206bf7327cc47314390f4910de))
+* **standards:** DRY naming conventions into one canonical doc ([#47](https://github.com/supanut9/ai-engineering-system/issues/47)) ([1f3a6af](https://github.com/supanut9/ai-engineering-system/commit/1f3a6af6d88210ca1219b925a7c657a52a007a23))
+
 ## [0.8.1](https://github.com/supanut9/ai-engineering-system/compare/ai-engineering-system-v0.8.0...ai-engineering-system-v0.8.1) (2026-05-17)
 
 
