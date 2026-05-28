@@ -64,6 +64,7 @@ Supported examples:
   hello-todo-nextjs                Next.js / App Router layered reference project
   hello-todo-fastify               Fastify / hexagonal reference project (TypeScript)
   hello-todo-nestjs                NestJS / modules + DI reference project
+  hello-todo-astro                 Astro / static-first reference project
   hello-todo-react-native-expo     Expo / mobile reference project
   hello-todo-rust                  Rust / Axum hexagonal reference project
 
@@ -71,6 +72,7 @@ Examples:
   $(basename -- "$0")
   $(basename -- "$0") --example hello-todo-go
   $(basename -- "$0") --example hello-todo-nextjs
+  $(basename -- "$0") --example hello-todo-astro
   $(basename -- "$0") --example hello-todo-fastify
   $(basename -- "$0") --example hello-todo-nestjs
   $(basename -- "$0") --example hello-todo-react-native-expo
@@ -135,6 +137,9 @@ detect_stack() {
   if [[ -f "${dir}/package.json" ]]; then
     if [[ -f "${dir}/next.config.mjs" || -f "${dir}/next.config.js" ]]; then
       echo "nextjs"; return
+    fi
+    if [[ -f "${dir}/astro.config.mjs" || -f "${dir}/astro.config.js" ]]; then
+      echo "astro"; return
     fi
     if [[ -f "${dir}/nest-cli.json" ]]; then
       echo "nestjs"; return
@@ -362,6 +367,35 @@ verify_nextjs() {
   fi
 
   info "[smoke] All endpoints passed"
+}
+
+# ============================================================
+# Verify: Astro
+# ============================================================
+verify_astro() {
+  local dir="$1"
+
+  info "[1/5] npm install"
+  (cd "${dir}" && npm install --no-audit --no-fund --silent)
+
+  info "[2/5] make test"
+  (cd "${dir}" && make test)
+
+  info "[3/5] make lint (astro check)"
+  (cd "${dir}" && make lint)
+
+  info "[4/5] make build (astro check && astro build)"
+  (cd "${dir}" && make build)
+
+  info "[5/5] smoke static output"
+  if [[ ! -f "${dir}/dist/index.html" ]]; then
+    die "verify-example: Astro build did not produce dist/index.html"
+  fi
+  if ! grep -q "Hello Todo Astro" "${dir}/dist/index.html"; then
+    die "verify-example: Astro dist/index.html does not include expected page title"
+  fi
+
+  info "[smoke] Astro static build output passed"
 }
 
 # ============================================================
@@ -670,6 +704,8 @@ case "${STACK}" in
     verify_rust "${EXAMPLE_DIR}" ;;
   nextjs)
     verify_nextjs "${EXAMPLE_DIR}" ;;
+  astro)
+    verify_astro "${EXAMPLE_DIR}" ;;
   fastify)
     verify_fastify "${EXAMPLE_DIR}" ;;
   nestjs)

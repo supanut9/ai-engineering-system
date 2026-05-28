@@ -1,6 +1,6 @@
 # Astro Reference Example Plan
 
-**Status:** plan only
+**Status:** in progress
 **Last updated:** 2026-05-28
 **Owner:** supanut9
 **Audience:** maintainers adding and reviewing AI Engineering System stack examples
@@ -49,8 +49,8 @@ Out of scope:
 |---|---:|---|
 | `astro-default` skeleton | Yes | Committed and pushed |
 | Astro stack blueprint/profile | Yes | Includes Astro Docs MCP standard |
-| `examples/hello-todo-astro/` | No | Next feature |
-| `verify-example.sh` Astro detection | No | Needs implementation |
+| `examples/hello-todo-astro/` | Yes | Phase 1 scaffold complete |
+| `verify-example.sh` Astro detection | Yes | Phase 1 complete |
 | `docs/examples.md` Astro entry | No | Needs update |
 | Astro example CI workflow | No | Needs example-local workflow |
 
@@ -123,6 +123,8 @@ examples/hello-todo-astro/
 ## 7. Phased Roadmap
 
 ### Phase 1 - Scaffold And Verification Harness
+
+Status: complete.
 
 | Lane | Work |
 |---|---|
