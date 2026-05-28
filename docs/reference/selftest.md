@@ -22,13 +22,13 @@ Bootstrap and verify every stack template in the AI Engineering System.
 
 Stacks are skipped automatically if the required tool (`go`, `node`, or `npm`) is not on `PATH`. When a stack is skipped because it was explicitly requested via `--stacks`, the script exits non-zero.
 
-The script requires **bash 4+**. Go stacks additionally require `go`; NestJS and Next.js stacks require `node` and `npm`.
+The script requires **bash 4+**. Go stacks additionally require `go`; Node-family stacks require `node` and `npm`.
 
 ## Options
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--stacks <list>` | all stacks | Comma-separated subset of stacks to test. Available: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`. |
+| `--stacks <list>` | all stacks | Comma-separated subset of stacks to test. Available: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`, `astro-default`, `fastify-hexagonal`, `fastapi-layered`, `react-native-expo`, `rust-axum-hexagonal`. |
 | `--keep` | off | Keep the temporary output directories after the run. Useful for debugging a failed step. |
 | `--help`, `-h` | — | Print usage and exit. |
 

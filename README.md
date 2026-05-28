@@ -26,7 +26,7 @@ create-ai-engineering-system --name my-app --stack nextjs-default --package-mana
 cd my-app && make setup && make test
 ```
 
-Available stacks: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`, `fastify-hexagonal`, `fastapi-layered`, `react-native-expo`, `rust-axum-hexagonal`.
+Available stacks: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`, `astro-default`, `fastify-hexagonal`, `fastapi-layered`, `react-native-expo`, `rust-axum-hexagonal`.
 
 Common flags: `--agent {claude|codex|both}`, `--package-manager {npm|bun}` (Node stacks), `--no-git`, `--target <path>`.
 
@@ -64,6 +64,7 @@ Purpose:
   - `go/go-gin-hexagonal.md`
   - `nestjs/nestjs-layered.md`
   - `nextjs/nextjs-default.md`
+  - `astro/astro-default.md`
 - `codex/`
   Codex-specific files arranged exactly as they should appear in a real project
   root.

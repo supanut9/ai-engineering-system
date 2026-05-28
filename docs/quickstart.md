@@ -33,7 +33,7 @@ The script accepts these flags:
 | Flag | Required | Default | Description |
 |------|----------|---------|-------------|
 | `--name` | yes | — | Project directory name (also used as the project name) |
-| `--stack` | yes | — | One of the five supported stacks (see below) |
+| `--stack` | yes | — | One of the supported stacks (see below) |
 | `--agent` | no | `claude` | `claude`, `codex`, or `both` |
 | `--git` / `--no-git` | no | `--git` | Initialise a git repo in the target directory |
 | `--target` | no | `./<name>` | Override the destination path |
@@ -47,6 +47,11 @@ The script accepts these flags:
 | `go-gin-hexagonal` | Go / Gin | Hexagonal |
 | `nestjs-layered` | TypeScript / NestJS | Layered |
 | `nextjs-default` | TypeScript / Next.js | Default |
+| `astro-default` | TypeScript / Astro | Default |
+| `fastify-hexagonal` | TypeScript / Fastify | Hexagonal |
+| `fastapi-layered` | Python / FastAPI | Layered |
+| `react-native-expo` | TypeScript / Expo | Mobile |
+| `rust-axum-hexagonal` | Rust / Axum | Hexagonal |
 
 ## Step 3 — Enter the project and make it run
 

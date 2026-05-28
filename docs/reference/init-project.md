@@ -29,7 +29,7 @@ Steps performed, in order:
 | Flag | Required | Default | Description |
 |------|----------|---------|-------------|
 | `--name <name>` | yes | — | Project directory name; also used as the project name inside generated files. A bare positional argument is accepted as an alias for `--name`. |
-| `--stack <stack>` | yes | — | Stack template to use. One of: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`. |
+| `--stack <stack>` | yes | — | Stack template to use. One of: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`, `astro-default`, `fastify-hexagonal`, `fastapi-layered`, `react-native-expo`, `rust-axum-hexagonal`. |
 | `--agent <agent>` | no | `claude` | Agent adapter to copy: `claude`, `codex`, or `both`. |
 | `--git` | no | on | Initialise a git repository and make the initial commit. |
 | `--no-git` | no | — | Skip git initialisation entirely. |
@@ -48,6 +48,9 @@ Steps performed, in order:
 
 # Positional name shorthand, skip git init
 ./scripts/init-project.sh my-app --stack nextjs-default --no-git
+
+# Astro site with Bun
+./scripts/init-project.sh --name my-site --stack astro-default --package-manager bun
 
 # Use Codex only, override target path
 ./scripts/init-project.sh --name todo-api --stack go-gin-clean \

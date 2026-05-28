@@ -13,7 +13,7 @@ cd ai-engineering-system
 cd my-app && make setup && make test
 ```
 
-Available stacks: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`.
+Available stacks: `go-gin-layered`, `go-gin-clean`, `go-gin-hexagonal`, `nestjs-layered`, `nextjs-default`, `astro-default`, `fastify-hexagonal`, `fastapi-layered`, `react-native-expo`, `rust-axum-hexagonal`.
 
 See the [Quickstart](quickstart.md) page for a step-by-step walkthrough.
 
@@ -23,7 +23,7 @@ See the [Quickstart](quickstart.md) page for a step-by-step walkthrough.
 |---------|-------------|
 | [Workflow](workflow/ai-workflow.md) | 8-phase AI delivery workflow, agent protocol, phase gates, subagent contract |
 | [Standards](standards/api-standards.md) | API, coding, database, git, logging, security, and testing standards |
-| [Stacks](stacks/go.md) | Stack profiles for Go, NestJS, Next.js, PostgreSQL, Redis, Docker |
+| [Stacks](stacks/go.md) | Stack profiles for Go, NestJS, Next.js, Astro, PostgreSQL, Redis, Docker |
 | [Architectures](code-architectures/hexagonal-architecture.md) | Hexagonal, clean, DDD, and layered architecture references |
 | [Project templates](project-templates/go/go-gin-hexagonal.md) | Markdown blueprints per stack and architecture combination |
 | [Adapters](claude/CLAUDE.md) | Ready-to-copy Claude Code and Codex adapter files |

@@ -69,8 +69,9 @@ All flags after the '--' separator are forwarded verbatim.
 Common flags forwarded:
   --name  <name>    Project directory name
   --stack <stack>   One of: go-gin-layered | go-gin-clean | go-gin-hexagonal |
-                            nestjs-layered | nextjs-default | fastify-hexagonal |
-                            fastapi-layered | react-native-expo
+                            nestjs-layered | nextjs-default | astro-default |
+                            fastify-hexagonal | fastapi-layered |
+                            react-native-expo
   --agent <agent>   claude | codex | both    (default: claude)
   --git / --no-git  Initialise a git repo    (default: --git)
   --target <path>  Destination path          (default: ./<name>)
@@ -83,6 +84,7 @@ Wrapper-specific environment variables:
 Examples:
   npm create ai-engineering-system@latest -- --name my-api --stack go-gin-hexagonal
   npm create ai-engineering-system@latest -- --name my-app --stack nextjs-default --agent both
+  npm create ai-engineering-system@latest -- --name my-site --stack astro-default --package-manager bun
 `);
   if (argv.length === 0) process.exit(1);
   process.exit(0);

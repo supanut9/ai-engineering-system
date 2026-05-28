@@ -4,7 +4,7 @@
 # Requirements:
 #   bash 4+  (macOS ships bash 3.2 by default — install via `brew install bash`)
 #   go       (required for go-gin-* stacks)
-#   node/npm (required for nestjs-layered and nextjs-default stacks)
+#   node/npm (required for Node-family stacks)
 #
 # Usage:
 #   ./scripts/selftest.sh [--stacks <list>] [--keep]
@@ -57,13 +57,14 @@ ALL_STACKS=(
   "go-gin-hexagonal"
   "nestjs-layered"
   "nextjs-default"
+  "astro-default"
   "fastify-hexagonal"
   "fastapi-layered"
   "react-native-expo"
   "rust-axum-hexagonal"
 )
 
-NODE_STACKS=("nestjs-layered" "nextjs-default" "fastify-hexagonal" "react-native-expo")
+NODE_STACKS=("nestjs-layered" "nextjs-default" "astro-default" "fastify-hexagonal" "react-native-expo")
 GO_STACKS=("go-gin-layered" "go-gin-clean" "go-gin-hexagonal")
 # shellcheck disable=SC2034
 PYTHON_STACKS=("fastapi-layered")
@@ -348,8 +349,8 @@ test_stack() {
     fi
   elif [[ "${is_node}" == "true" ]]; then
     case "${stack}" in
-      nestjs-*|nextjs-*)
-        # Both have `make build` wired to nest build / next build.
+      nestjs-*|nextjs-*|astro-*)
+        # These stacks have `make build` wired to their framework build script.
         _run_step build "${target_dir}" make build || true ;;
       fastify-*)
         # Fastify skeleton Makefile doesn't define build; use the npm script directly.

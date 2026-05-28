@@ -24,6 +24,7 @@ The `--` separator is required by `npm create` — every flag after it is forwar
 - `go-gin-hexagonal`
 - `nestjs-layered`
 - `nextjs-default`
+- `astro-default`
 - `fastify-hexagonal`
 - `fastapi-layered`
 - `react-native-expo`

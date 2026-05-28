@@ -85,6 +85,7 @@ VALID_STACKS=(
   "go-gin-hexagonal"
   "nestjs-layered"
   "nextjs-default"
+  "astro-default"
   "fastify-hexagonal"
   "fastapi-layered"
   "react-native-expo"
@@ -96,7 +97,7 @@ VALID_AGENTS=("claude" "codex" "both")
 VALID_PACKAGE_MANAGERS=("npm" "bun")
 
 # Stacks where --package-manager is meaningful (Node-family).
-NODE_STACK_PREFIXES=("nextjs-" "nestjs-" "fastify-" "react-native-")
+NODE_STACK_PREFIXES=("nextjs-" "nestjs-" "astro-" "fastify-" "react-native-")
 
 # ============================================================
 # Usage
@@ -132,6 +133,7 @@ Examples:
   $(basename -- "$0") --name my-api --stack go-gin-hexagonal
   $(basename -- "$0") --name my-api --stack nestjs-layered --agent both --target ~/projects/my-api
   $(basename -- "$0") --name my-web --stack nextjs-default --package-manager bun
+  $(basename -- "$0") --name my-site --stack astro-default --package-manager bun
 EOF
 }
 
@@ -216,7 +218,7 @@ for _pfx in "${NODE_STACK_PREFIXES[@]}"; do
 done
 
 if [[ "${ARG_PACKAGE_MANAGER}" == "bun" ]] && [[ "${_is_node_stack}" == "false" ]]; then
-  warn "--package-manager bun is only meaningful for Node-family stacks (nextjs-*, nestjs-*, fastify-*, react-native-*) — ignoring for stack '${ARG_STACK}'."
+  warn "--package-manager bun is only meaningful for Node-family stacks (nextjs-*, nestjs-*, astro-*, fastify-*, react-native-*) — ignoring for stack '${ARG_STACK}'."
   ARG_PACKAGE_MANAGER="npm"
 fi
 
@@ -440,7 +442,7 @@ EOCOMMON
   case "${ARG_STACK}" in
     go-*)
       _go_ignores ;;
-    nestjs-*|nextjs-*|fastify-*)
+    nestjs-*|nextjs-*|astro-*|fastify-*)
       _node_ignores ;;
     fastapi-*)
       _python_ignores ;;
@@ -508,6 +510,28 @@ case "${ARG_AGENT}" in
   both)   _copy_claude; _copy_codex ;;
 esac
 
+# Astro's official "Build with AI" guide recommends giving coding agents access
+# to current Astro docs through the Astro Docs MCP server. Keep this scoped to
+# Astro projects so non-Astro stacks do not inherit framework-specific config.
+if [[ "${ARG_STACK}" == "astro-"* ]] && [[ "${ARG_AGENT}" == "codex" || "${ARG_AGENT}" == "both" ]]; then
+  CODEX_CONFIG="${TARGET_DIR}/.codex/config.toml"
+  mkdir -p "${TARGET_DIR}/.codex"
+  if [[ ! -f "${CODEX_CONFIG}" ]]; then
+    touch "${CODEX_CONFIG}"
+  fi
+  if ! grep -q '^\[mcp_servers\.astro-docs\]' "${CODEX_CONFIG}" 2>/dev/null; then
+    cat >> "${CODEX_CONFIG}" <<'EOCODEXMCP'
+
+# Astro Docs MCP server.
+# Source: https://docs.astro.build/en/guides/build-with-ai/
+[mcp_servers.astro-docs]
+command = "npx"
+args = ["-y", "mcp-remote", "https://mcp.docs.astro.build/mcp"]
+EOCODEXMCP
+    info "  configured Codex Astro Docs MCP server"
+  fi
+fi
+
 # ============================================================
 # Step 5b: Copy tooling configs based on stack
 # ============================================================
@@ -549,6 +573,10 @@ _copy_tooling_for_stack() {
     nextjs-*)
       _copy_dir_contents "${TOOLING_SRC}/nodejs" "${TARGET_DIR}"
       _copy_dir_contents "${TOOLING_SRC}/nextjs" "${TARGET_DIR}"
+      ;;
+    astro-*)
+      _copy_dir_contents "${TOOLING_SRC}/nodejs" "${TARGET_DIR}"
+      _copy_dir_contents "${TOOLING_SRC}/astro" "${TARGET_DIR}"
       ;;
     fastify-*)
       # Fastify uses the generic Node tooling; no framework-specific overlay.
@@ -631,6 +659,7 @@ case "${ARG_STACK}" in
   go-gin-hexagonal)      _bp="go/go-gin-hexagonal.md" ;;
   nestjs-layered)        _bp="nestjs/nestjs-layered.md" ;;
   nextjs-default)        _bp="nextjs/nextjs-default.md" ;;
+  astro-default)         _bp="astro/astro-default.md" ;;
   fastify-hexagonal)     _bp="typescript/fastify-hexagonal.md" ;;
   fastapi-layered)       _bp="python/fastapi-layered.md" ;;
   react-native-expo)     _bp="mobile/react-native-expo.md" ;;
