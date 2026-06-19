@@ -11,7 +11,7 @@ jobs:
     name: Lint shell scripts (shellcheck)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Run shellcheck
         uses: ludeeus/action-shellcheck@2.0.0
         with:
@@ -21,7 +21,7 @@ jobs:
     name: Lint Markdown (markdownlint-cli2)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Run markdownlint-cli2
         uses: DavidAnson/markdownlint-cli2-action@v23
         with:
@@ -41,7 +41,7 @@ jobs:
     name: Lint GitHub Actions (actionlint)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Run actionlint
         # actionlint is distributed as a Go binary; rhysd doesn't ship a
         # standalone marketplace action. Use the reviewdog wrapper which
@@ -55,7 +55,7 @@ jobs:
     name: Verify example project
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v6
         with:
           go-version: "1.25.x"
@@ -67,7 +67,7 @@ jobs:
     name: Self-test Go stacks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v6
         with:
           go-version: "1.25.x"
@@ -79,7 +79,7 @@ jobs:
     name: Self-test Rust stack
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt,clippy
@@ -91,7 +91,7 @@ jobs:
     name: Verify hello-todo-rust example
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt,clippy
@@ -106,7 +106,7 @@ jobs:
       matrix:
         agent: [claude, codex, both]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Run discovery self-test
         run: ./scripts/test-discovery.sh --agent ${{ matrix.agent }}
 
@@ -114,7 +114,7 @@ jobs:
     name: Smoke-test npm create wrapper
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: "22.x"
