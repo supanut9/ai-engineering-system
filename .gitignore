@@ -53,3 +53,6 @@ aes-selftest.*
 # Local agent state
 .claude/local/
 .codex/local/
+
+# Playwright CLI session artifacts
+.playwright-cli/

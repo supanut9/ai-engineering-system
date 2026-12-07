@@ -7,7 +7,7 @@ run:
 	npm run dev
 
 test:
-	@echo "no tests yet"
+	npm test
 
 lint:
 	npm run lint

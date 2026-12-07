@@ -137,6 +137,8 @@ Exit criteria:
 
 ### Phase 2 - Working Todo Example
 
+Status: complete.
+
 | Lane | Work |
 |---|---|
 | L1 | Implement the todo page, pure todo model, and browser-local persistence. |

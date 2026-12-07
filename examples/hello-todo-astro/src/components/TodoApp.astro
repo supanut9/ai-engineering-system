@@ -1,0 +1,144 @@
+<section class="todo-shell" aria-labelledby="todo-heading">
+  <div class="todo-copy">
+    <p class="eyebrow">Static-first Astro example</p>
+    <h1 id="todo-heading">Hello Todo Astro</h1>
+    <p>
+      A tiny browser-local todo list that keeps the page static while bundling
+      only the interaction needed for this island.
+    </p>
+  </div>
+
+  <form class="todo-form" data-todo-form>
+    <label for="todo-title">New todo</label>
+    <div class="todo-entry">
+      <input
+        id="todo-title"
+        name="title"
+        type="text"
+        maxlength="80"
+        autocomplete="off"
+        placeholder="Write the Astro docs"
+        data-todo-input
+      />
+      <button type="submit">Add</button>
+    </div>
+    <p class="todo-error" data-todo-error role="alert"></p>
+  </form>
+
+  <div class="todo-meta" aria-live="polite">
+    <span data-todo-count>0 active</span>
+    <button type="button" class="text-button" data-todo-clear>Clear completed</button>
+  </div>
+
+  <ul class="todo-list" data-todo-list></ul>
+
+  <template data-todo-template>
+    <li class="todo-item">
+      <label>
+        <input type="checkbox" data-todo-toggle />
+        <span data-todo-title></span>
+      </label>
+      <button type="button" class="icon-button" data-todo-delete aria-label="Delete todo">
+        Delete
+      </button>
+    </li>
+  </template>
+</section>
+
+<script>
+  import {
+    addTodo,
+    countActiveTodos,
+    deleteTodo,
+    parseTodosJson,
+    serializeTodos,
+    toggleTodo,
+    type Todo,
+  } from "../lib/todos";
+
+  const storageKey = "hello-todo-astro.todos";
+  const form = document.querySelector<HTMLFormElement>("[data-todo-form]");
+  const input = document.querySelector<HTMLInputElement>("[data-todo-input]");
+  const error = document.querySelector<HTMLElement>("[data-todo-error]");
+  const list = document.querySelector<HTMLUListElement>("[data-todo-list]");
+  const count = document.querySelector<HTMLElement>("[data-todo-count]");
+  const clearCompleted = document.querySelector<HTMLButtonElement>("[data-todo-clear]");
+  const template = document.querySelector<HTMLTemplateElement>("[data-todo-template]");
+
+  let todos: Todo[] = parseTodosJson(localStorage.getItem(storageKey));
+
+  function persist(): void {
+    localStorage.setItem(storageKey, serializeTodos(todos));
+  }
+
+  function render(): void {
+    if (!list || !count || !template) {
+      return;
+    }
+
+    list.textContent = "";
+    count.textContent = `${countActiveTodos(todos)} active`;
+
+    if (todos.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "todo-empty";
+      empty.textContent = "No todos yet.";
+      list.append(empty);
+      return;
+    }
+
+    for (const todo of todos) {
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+      const item = fragment.querySelector<HTMLElement>(".todo-item");
+      const title = fragment.querySelector<HTMLElement>("[data-todo-title]");
+      const toggle = fragment.querySelector<HTMLInputElement>("[data-todo-toggle]");
+      const remove = fragment.querySelector<HTMLButtonElement>("[data-todo-delete]");
+
+      if (!item || !title || !toggle || !remove) {
+        continue;
+      }
+
+      item.dataset.todoId = todo.id;
+      item.classList.toggle("is-complete", todo.completed);
+      title.textContent = todo.title;
+      toggle.checked = todo.completed;
+      toggle.addEventListener("change", () => {
+        todos = toggleTodo(todos, todo.id);
+        persist();
+        render();
+      });
+      remove.addEventListener("click", () => {
+        todos = deleteTodo(todos, todo.id);
+        persist();
+        render();
+      });
+
+      list.append(fragment);
+    }
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!input || !error) {
+      return;
+    }
+
+    try {
+      todos = addTodo(todos, { title: input.value });
+      input.value = "";
+      error.textContent = "";
+      persist();
+      render();
+    } catch (err) {
+      error.textContent = err instanceof Error ? err.message : "Could not add todo";
+    }
+  });
+
+  clearCompleted?.addEventListener("click", () => {
+    todos = todos.filter((todo) => !todo.completed);
+    persist();
+    render();
+  });
+
+  render();
+</script>
